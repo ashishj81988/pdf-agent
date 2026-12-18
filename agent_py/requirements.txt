@@ -1,0 +1,4 @@
+google-adk>=2.11
+pypdf>=7
+reportlab>=4
+pillow>=10

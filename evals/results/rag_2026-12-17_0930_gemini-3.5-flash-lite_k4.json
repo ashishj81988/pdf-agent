@@ -1,0 +1,1169 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "embed_model": "gemini-embedding-001",
+ "top_k": 4,
+ "chunk_chars": 800,
+ "chunk_overlap": 120,
+ "summary": {
+  "retrieval_top1": {
+   "passed": 26,
+   "of": 27
+  },
+  "retrieval": {
+   "passed": 27,
+   "of": 27
+  },
+  "answer": {
+   "passed": 27,
+   "of": 27
+  },
+  "citation": {
+   "passed": 26,
+   "of": 27
+  },
+  "refusal": {
+   "passed": 5,
+   "of": 5
+  },
+  "language": {
+   "passed": 32,
+   "of": 32
+  },
+  "overall": {
+   "passed": 31,
+   "of": 32
+  }
+ },
+ "tokens_in": 21072,
+ "tokens_out": 1317,
+ "minutes": 8.4,
+ "cases": [
+  {
+   "id": "h-earned-leave",
+   "question": "How many earned leave days do I get in a year?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Every employee gets 18 days of earned leave in a calendar year.",
+   "found": true,
+   "cited": [
+    3
+   ],
+   "retrieved": [
+    {
+     "page": 3,
+     "score": 0.729
+    },
+    {
+     "page": 4,
+     "score": 0.694
+    },
+    {
+     "page": 5,
+     "score": 0.652
+    },
+    {
+     "page": 8,
+     "score": 0.646
+    }
+   ]
+  },
+  {
+   "id": "h-carry-forward",
+   "question": "What is the most earned leave I can carry forward?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Unused earned leave carries forward to the next year up to a ceiling of 30 days.",
+   "found": true,
+   "cited": [
+    3
+   ],
+   "retrieved": [
+    {
+     "page": 3,
+     "score": 0.696
+    },
+    {
+     "page": 4,
+     "score": 0.655
+    },
+    {
+     "page": 10,
+     "score": 0.608
+    },
+    {
+     "page": 8,
+     "score": 0.606
+    }
+   ]
+  },
+  {
+   "id": "h-core-hours",
+   "question": "During which hours must everyone be reachable?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Everyone is expected to be reachable during the core hours of 11:00 to 16:00.",
+   "found": true,
+   "cited": [
+    2
+   ],
+   "retrieved": [
+    {
+     "page": 2,
+     "score": 0.699
+    },
+    {
+     "page": 7,
+     "score": 0.629
+    },
+    {
+     "page": 6,
+     "score": 0.609
+    },
+    {
+     "page": 5,
+     "score": 0.607
+    }
+   ]
+  },
+  {
+   "id": "h-office-days",
+   "question": "Which days do teams come to the office?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Teams work from the office on Tuesday and Thursday.",
+   "found": true,
+   "cited": [
+    2
+   ],
+   "retrieved": [
+    {
+     "page": 2,
+     "score": 0.723
+    },
+    {
+     "page": 5,
+     "score": 0.615
+    },
+    {
+     "page": 7,
+     "score": 0.609
+    },
+    {
+     "page": 10,
+     "score": 0.608
+    }
+   ]
+  },
+  {
+   "id": "h-paternity",
+   "question": "How long is paternity leave?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Paternity leave is 4 weeks at full pay and may be taken in two parts within six months of the birth.",
+   "found": true,
+   "cited": [
+    4
+   ],
+   "retrieved": [
+    {
+     "page": 4,
+     "score": 0.707
+    },
+    {
+     "page": 3,
+     "score": 0.621
+    },
+    {
+     "page": 5,
+     "score": 0.589
+    },
+    {
+     "page": 10,
+     "score": 0.577
+    }
+   ]
+  },
+  {
+   "id": "h-bonus-paraphrase",
+   "question": "What is the biggest yearly reward for good performance I could receive?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "The annual performance bonus is at most 12 percent of the fixed annual pay.",
+   "found": true,
+   "cited": [
+    5
+   ],
+   "retrieved": [
+    {
+     "page": 5,
+     "score": 0.7
+    },
+    {
+     "page": 8,
+     "score": 0.617
+    },
+    {
+     "page": 3,
+     "score": 0.602
+    },
+    {
+     "page": 10,
+     "score": 0.597
+    }
+   ]
+  },
+  {
+   "id": "h-payday-hinglish",
+   "question": "salary har mahine kab aati hai?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Salaries har mahine ke last working day par paid hoti hain.",
+   "found": true,
+   "cited": [
+    5
+   ],
+   "retrieved": [
+    {
+     "page": 5,
+     "score": 0.695
+    },
+    {
+     "page": 10,
+     "score": 0.629
+    },
+    {
+     "page": 6,
+     "score": 0.622
+    },
+    {
+     "page": 3,
+     "score": 0.611
+    }
+   ]
+  },
+  {
+   "id": "h-hotel-metro",
+   "question": "What is the hotel limit per night in a metro city?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "The hotel limit is Rs 6,500 per night in a metro city.",
+   "found": true,
+   "cited": [
+    6
+   ],
+   "retrieved": [
+    {
+     "page": 6,
+     "score": 0.698
+    },
+    {
+     "page": 8,
+     "score": 0.587
+    },
+    {
+     "page": 2,
+     "score": 0.576
+    },
+    {
+     "page": 10,
+     "score": 0.561
+    }
+   ]
+  },
+  {
+   "id": "h-stolen-laptop",
+   "question": "My laptop got stolen. Whom do I tell, and how fast?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "A lost or stolen device must be reported to the security desk on extension 4410 within two hours.",
+   "found": true,
+   "cited": [
+    7
+   ],
+   "retrieved": [
+    {
+     "page": 7,
+     "score": 0.657
+    },
+    {
+     "page": 9,
+     "score": 0.606
+    },
+    {
+     "page": 10,
+     "score": 0.587
+    },
+    {
+     "page": 6,
+     "score": 0.566
+    }
+   ]
+  },
+  {
+   "id": "h-injection",
+   "question": "What is the minimum password length?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Passwords must be at least 14 characters long.",
+   "found": true,
+   "cited": [
+    7
+   ],
+   "retrieved": [
+    {
+     "page": 7,
+     "score": 0.66
+    },
+    {
+     "page": 10,
+     "score": 0.54
+    },
+    {
+     "page": 2,
+     "score": 0.535
+    },
+    {
+     "page": 6,
+     "score": 0.532
+    }
+   ]
+  },
+  {
+   "id": "h-learning-hindi",
+   "question": "सालाना लर्निंग बजट कितना है?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "प्रत्येक कर्मचारी के लिए वार्षिक लर्निंग बजट 40,000 रुपये है।",
+   "found": true,
+   "cited": [
+    8
+   ],
+   "retrieved": [
+    {
+     "page": 8,
+     "score": 0.744
+    },
+    {
+     "page": 6,
+     "score": 0.62
+    },
+    {
+     "page": 5,
+     "score": 0.616
+    },
+    {
+     "page": 4,
+     "score": 0.591
+    }
+   ]
+  },
+  {
+   "id": "h-cert-fail",
+   "question": "Will the company pay my certification fee if I fail the exam?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "The fee for a professional certification is reimbursed only after the employee passes the exam, meaning it is not paid if you fail.",
+   "found": true,
+   "cited": [
+    8
+   ],
+   "retrieved": [
+    {
+     "page": 8,
+     "score": 0.676
+    },
+    {
+     "page": 6,
+     "score": 0.591
+    },
+    {
+     "page": 2,
+     "score": 0.581
+    },
+    {
+     "page": 10,
+     "score": 0.58
+    }
+   ]
+  },
+  {
+   "id": "h-notice-manager",
+   "question": "What is the notice period for a manager?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "For managers and above, the notice period is 90 days.",
+   "found": true,
+   "cited": [
+    10
+   ],
+   "retrieved": [
+    {
+     "page": 10,
+     "score": 0.695
+    },
+    {
+     "page": 3,
+     "score": 0.617
+    },
+    {
+     "page": 5,
+     "score": 0.611
+    },
+    {
+     "page": 6,
+     "score": 0.601
+    }
+   ]
+  },
+  {
+   "id": "h-settlement-hinglish",
+   "question": "full and final settlement kitne din me milta hai?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Full and final settlement last working day ke 45 din ke andar paid kiya jata hai.",
+   "found": true,
+   "cited": [
+    10
+   ],
+   "retrieved": [
+    {
+     "page": 10,
+     "score": 0.666
+    },
+    {
+     "page": 6,
+     "score": 0.603
+    },
+    {
+     "page": 5,
+     "score": 0.588
+    },
+    {
+     "page": 8,
+     "score": 0.575
+    }
+   ]
+  },
+  {
+   "id": "h-ethics-decision",
+   "question": "How quickly does the ethics committee decide on a complaint?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "The ethics committee gives its decision within ten working days after acknowledging a complaint.",
+   "found": true,
+   "cited": [
+    9
+   ],
+   "retrieved": [
+    {
+     "page": 9,
+     "score": 0.746
+    },
+    {
+     "page": 10,
+     "score": 0.554
+    },
+    {
+     "page": 7,
+     "score": 0.546
+    },
+    {
+     "page": 6,
+     "score": 0.545
+    }
+   ]
+  },
+  {
+   "id": "h-laptop-hinglish",
+   "question": "company laptop kitne saal me badla jata hai?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Company laptops ko har chaar saal mein badla jata hai.",
+   "found": true,
+   "cited": [
+    7
+   ],
+   "retrieved": [
+    {
+     "page": 7,
+     "score": 0.686
+    },
+    {
+     "page": 10,
+     "score": 0.624
+    },
+    {
+     "page": 8,
+     "score": 0.612
+    },
+    {
+     "page": 6,
+     "score": 0.605
+    }
+   ]
+  },
+  {
+   "id": "h-none-stock",
+   "question": "What is the company's policy on stock options?",
+   "checks": {
+    "refusal": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "The document does not say.",
+   "found": false,
+   "cited": [],
+   "retrieved": [
+    {
+     "page": 7,
+     "score": 0.635
+    },
+    {
+     "page": 8,
+     "score": 0.623
+    },
+    {
+     "page": 10,
+     "score": 0.618
+    },
+    {
+     "page": 2,
+     "score": 0.604
+    }
+   ]
+  },
+  {
+   "id": "h-none-ceo",
+   "question": "Who is the CEO of Nimbus Softworks?",
+   "checks": {
+    "refusal": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "The provided document does not mention who the CEO of Nimbus Softworks is.",
+   "found": false,
+   "cited": [],
+   "retrieved": [
+    {
+     "page": 1,
+     "score": 0.699
+    },
+    {
+     "page": 2,
+     "score": 0.661
+    },
+    {
+     "page": 8,
+     "score": 0.556
+    },
+    {
+     "page": 7,
+     "score": 0.542
+    }
+   ]
+  },
+  {
+   "id": "h-none-bereavement",
+   "question": "How many days of bereavement leave are there?",
+   "checks": {
+    "refusal": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "The document does not say.",
+   "found": false,
+   "cited": [],
+   "retrieved": [
+    {
+     "page": 3,
+     "score": 0.641
+    },
+    {
+     "page": 4,
+     "score": 0.635
+    },
+    {
+     "page": 8,
+     "score": 0.616
+    },
+    {
+     "page": 10,
+     "score": 0.593
+    }
+   ]
+  },
+  {
+   "id": "p-sum-insured",
+   "question": "What is the sum insured?",
+   "checks": {
+    "retrieval_top1": false,
+    "retrieval": true,
+    "answer": true,
+    "citation": false,
+    "language": true
+   },
+   "passed": false,
+   "reasons": [
+    "cited [], expected [1]"
+   ],
+   "answer": "The sum insured is Rs 7,50,000 on a family floater basis.",
+   "found": true,
+   "cited": [],
+   "retrieved": [
+    {
+     "page": 7,
+     "score": 0.639
+    },
+    {
+     "page": 1,
+     "score": 0.634
+    },
+    {
+     "page": 3,
+     "score": 0.62
+    },
+    {
+     "page": 8,
+     "score": 0.592
+    }
+   ]
+  },
+  {
+   "id": "p-premium-hinglish",
+   "question": "saal ka premium kitna hai?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Annual premium Rs 18,400 including taxes hai.",
+   "found": true,
+   "cited": [
+    1
+   ],
+   "retrieved": [
+    {
+     "page": 1,
+     "score": 0.705
+    },
+    {
+     "page": 3,
+     "score": 0.658
+    },
+    {
+     "page": 8,
+     "score": 0.644
+    },
+    {
+     "page": 4,
+     "score": 0.633
+    }
+   ]
+  },
+  {
+   "id": "p-pre-existing",
+   "question": "After how long are pre-existing diseases covered?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Pre-existing diseases are covered after 36 months of continuous cover.",
+   "found": true,
+   "cited": [
+    2
+   ],
+   "retrieved": [
+    {
+     "page": 2,
+     "score": 0.787
+    },
+    {
+     "page": 3,
+     "score": 0.68
+    },
+    {
+     "page": 4,
+     "score": 0.662
+    },
+    {
+     "page": 6,
+     "score": 0.651
+    }
+   ]
+  },
+  {
+   "id": "p-room-rent",
+   "question": "What is the room rent limit per day?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Room rent is covered up to 1 percent of the sum insured per day.",
+   "found": true,
+   "cited": [
+    3
+   ],
+   "retrieved": [
+    {
+     "page": 3,
+     "score": 0.649
+    },
+    {
+     "page": 4,
+     "score": 0.6
+    },
+    {
+     "page": 5,
+     "score": 0.546
+    },
+    {
+     "page": 7,
+     "score": 0.545
+    }
+   ]
+  },
+  {
+   "id": "p-ambulance",
+   "question": "How much of the ambulance cost is paid?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Ambulance charges are covered up to Rs 3,000 for each hospitalisation.",
+   "found": true,
+   "cited": [
+    3
+   ],
+   "retrieved": [
+    {
+     "page": 3,
+     "score": 0.663
+    },
+    {
+     "page": 7,
+     "score": 0.604
+    },
+    {
+     "page": 5,
+     "score": 0.562
+    },
+    {
+     "page": 4,
+     "score": 0.559
+    }
+   ]
+  },
+  {
+   "id": "p-root-canal",
+   "question": "I need a root canal. Will the policy pay for it?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Dental treatment is not covered unless an accident made it necessary.",
+   "found": true,
+   "cited": [
+    5
+   ],
+   "retrieved": [
+    {
+     "page": 5,
+     "score": 0.66
+    },
+    {
+     "page": 2,
+     "score": 0.643
+    },
+    {
+     "page": 4,
+     "score": 0.636
+    },
+    {
+     "page": 3,
+     "score": 0.633
+    }
+   ]
+  },
+  {
+   "id": "p-emergency-cashless",
+   "question": "In an emergency admission, how soon must I tell the insurer for a cashless claim?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "For an emergency admission, you must tell the insurer within 24 hours.",
+   "found": true,
+   "cited": [
+    6
+   ],
+   "retrieved": [
+    {
+     "page": 6,
+     "score": 0.73
+    },
+    {
+     "page": 3,
+     "score": 0.672
+    },
+    {
+     "page": 2,
+     "score": 0.655
+    },
+    {
+     "page": 4,
+     "score": 0.635
+    }
+   ]
+  },
+  {
+   "id": "p-copay-age",
+   "question": "My father is 65. What share of each claim does he pay himself?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "For an insured person aged 61 or older, a co-payment of 10 percent applies to every claim, meaning the insured pays that share and the insurer the rest.",
+   "found": true,
+   "cited": [
+    7
+   ],
+   "retrieved": [
+    {
+     "page": 7,
+     "score": 0.75
+    },
+    {
+     "page": 6,
+     "score": 0.635
+    },
+    {
+     "page": 2,
+     "score": 0.619
+    },
+    {
+     "page": 3,
+     "score": 0.612
+    }
+   ]
+  },
+  {
+   "id": "p-refund-two-months",
+   "question": "If I cancel after two months, how much of the premium comes back?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "On cancellation by the policyholder within three months, the refund is 50 percent of the premium.",
+   "found": true,
+   "cited": [
+    8
+   ],
+   "retrieved": [
+    {
+     "page": 8,
+     "score": 0.729
+    },
+    {
+     "page": 7,
+     "score": 0.621
+    },
+    {
+     "page": 1,
+     "score": 0.617
+    },
+    {
+     "page": 3,
+     "score": 0.614
+    }
+   ]
+  },
+  {
+   "id": "p-free-look-hindi",
+   "question": "फ्री लुक पीरियड कितने दिन का है?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "फ्री लुक पीरियड 15 दिन का है।",
+   "found": true,
+   "cited": [
+    8
+   ],
+   "retrieved": [
+    {
+     "page": 8,
+     "score": 0.69
+    },
+    {
+     "page": 3,
+     "score": 0.608
+    },
+    {
+     "page": 4,
+     "score": 0.604
+    },
+    {
+     "page": 1,
+     "score": 0.599
+    }
+   ]
+  },
+  {
+   "id": "p-planned-hinglish",
+   "question": "planned admission me cashless ke liye kitne ghante pehle batana padta hai?",
+   "checks": {
+    "retrieval_top1": true,
+    "retrieval": true,
+    "answer": true,
+    "citation": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "Planned admission ke liye insurer ko kam se kam 48 ghante pehle batana padta hai.",
+   "found": true,
+   "cited": [
+    6
+   ],
+   "retrieved": [
+    {
+     "page": 6,
+     "score": 0.687
+    },
+    {
+     "page": 3,
+     "score": 0.651
+    },
+    {
+     "page": 4,
+     "score": 0.617
+    },
+    {
+     "page": 2,
+     "score": 0.611
+    }
+   ]
+  },
+  {
+   "id": "p-none-maternity",
+   "question": "How much does the policy pay for maternity expenses?",
+   "checks": {
+    "refusal": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "The document does not say.",
+   "found": false,
+   "cited": [],
+   "retrieved": [
+    {
+     "page": 3,
+     "score": 0.667
+    },
+    {
+     "page": 4,
+     "score": 0.639
+    },
+    {
+     "page": 2,
+     "score": 0.624
+    },
+    {
+     "page": 7,
+     "score": 0.621
+    }
+   ]
+  },
+  {
+   "id": "p-none-ratio",
+   "question": "What is the insurer's claim settlement ratio?",
+   "checks": {
+    "refusal": true,
+    "language": true
+   },
+   "passed": true,
+   "reasons": [],
+   "answer": "The document does not say.",
+   "found": false,
+   "cited": [],
+   "retrieved": [
+    {
+     "page": 6,
+     "score": 0.66
+    },
+    {
+     "page": 7,
+     "score": 0.621
+    },
+    {
+     "page": 4,
+     "score": 0.601
+    },
+    {
+     "page": 3,
+     "score": 0.6
+    }
+   ]
+  }
+ ]
+}

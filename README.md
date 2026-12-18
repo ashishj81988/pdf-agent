@@ -1,0 +1,137 @@
+# PDF Agent
+
+An AI agent that works on PDFs from plain commands in English, Hindi or Hinglish
+("page 3 se 7 nikalo phir compress karo"), and answers questions about a PDF with
+page numbers. Built inside a published Android PDF app as a debug-only feature,
+with a Python server, and measured with evals.
+
+I am an Android developer (10+ years) moving into AI engineering. This repo is the
+work I did to learn it properly: not a notebook demo, but the parts a real feature
+needs: tool calling, a server, tests, evals with before/after scores, and the
+failures written down.
+
+## What is here
+
+| Folder | What it is | Language |
+|---|---|---|
+| [`server/`](server) | FastAPI server: the agent's brain, and question answering over a PDF (RAG) | Python |
+| [`evals/`](evals) | 62 agent test cases and 32 RAG questions, runners, and every run's results | Python |
+| [`agent_py/`](agent_py) | The same agent on Google ADK, with the PDF tools in Python | Python |
+| [`android/`](android) | The agent code from the Android app: tools, loop, model clients, chat screen | Kotlin |
+
+## How the agent works
+
+```
+phone                              server                         Gemini
+-----                              ------                         ------
+"page 3 se 7 nikalo"  --POST-->    adds prompt + tool list  -->   decides
+                                                             <--  split_pdf{3..7}
+runs split_pdf        <--JSON--    "run split_pdf"
+{files:[out_1]}       --POST-->    passes the result on     -->   reads it
+shows the reply       <--JSON--    "Ho gaya."               <--   final text
+```
+
+The brain is on the server and the hands are on the phone. The server owns the
+system prompt, the 11 tool descriptions and the model, so all three change without
+an app release. The PDF stays on the phone: only the command, the tool calls and
+their short results travel. The app can also call Gemini directly (Firebase AI
+Logic) with the same loop.
+
+Design choices that mattered:
+
+- The model sees file ids (`input`, `out_1`), never paths. Passwords never reach the model.
+- A tool error goes back to the model as a message it can read and recover from.
+- A step limit (8 tool calls per command) stops a confused model from looping.
+- One source of truth: the tool list and prompt are written once in Kotlin and
+  exported to the server, the Python agent and the evals by `evals/export_spec.py`.
+
+## Question answering over a PDF (RAG)
+
+```
+upload:    PDF -> text per page -> chunks -> one embedding vector per chunk
+question:  question -> its vector -> the 4 closest chunks -> answer from those only, with pages
+```
+
+- The model must answer from the retrieved passages and say so when they do not hold the answer.
+- It returns JSON against a schema; a page it was not shown is removed from the citations.
+- The answer language (English, Hinglish, Hindi) is decided in code, not left to the model.
+- A sample PDF carries a planted instruction for AI assistants; the eval checks it is ignored.
+
+## Results
+
+All runs are in [`evals/results/`](evals/results), failures included. Model: `gemini-3.5-flash-lite`.
+
+**Agent: does it pick the right tools and arguments?** (62 commands: typos, multi-step,
+page arithmetic, search, things it must refuse)
+
+| Run | Score | What changed |
+|---|---|---|
+| Baseline | 45/60 (75%) | |
+| After fixes | 61/62 (98%) | three prompt and tool-description faults fixed; two cases added |
+
+The one failure left: "improve this pdf" is answered partly in Urdu script.
+
+**RAG: does it find the page, state the fact, cite it, and refuse to guess?** (32 questions
+over two made-up PDFs; 5 have no answer in the PDF)
+
+| Run | Score | What changed |
+|---|---|---|
+| 1 | 27/30 (90%) | first run |
+| 2 | 31/32 (97%) | Hinglish rule in the prompt; two cases added |
+| 3 | 30/32 (94%) | passage label reduced to the page number: citations fixed, language regressed |
+| 4 | 32/32 (100%) | answer language decided in code |
+
+What the runs taught me:
+
+- **My first judge was too lenient.** It checked the script of the answer, not the
+  language, and passed an English answer to a Hinglish question. Reading the answers
+  found it; the first run's score dropped from 29/30 to 27/30 under the stricter judge.
+- **A prompt rule held on one run and broke on the next** when an unrelated part of
+  the prompt changed. Moving the decision into code fixed it.
+- **"Passage 2, page 1" was one number too many.** The likely cause of an empty
+  citation was the model citing the passage number as the page.
+
+Limits, stated plainly: the RAG documents are small (18 pages in all), so retrieval is
+easier here than on a real 200-page file; run 4 is a single run; the evals measure
+the model's decisions with fake tools, not whether a PDF was split correctly.
+
+## Run it
+
+```
+cd server
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python3 -m unittest discover -s tests -v        # 32 tests, no API key needed
+python ../evals/run_rag_eval.py --selfcheck     # checks the eval's judge, no API key needed
+```
+
+With a Gemini API key (free tier works; it is slow at 5 requests a minute):
+
+```
+cp .env.example .env       # set GOOGLE_API_KEY and AGENT_SERVER_TOKEN
+uvicorn app.main:app --port 8000        # API docs at http://localhost:8000/docs
+python ../evals/run_rag_eval.py         # 32 questions
+```
+
+Each folder has its own README with details.
+
+## About the Android code
+
+`android/` holds the agent's source files from the app, for reading. It is not a
+buildable project: the tools call the app's existing PDF engine (PDFBox-based split,
+merge, compress and so on), which is not part of this repo.
+
+## Not done yet
+
+- Deployment: the server runs on a laptop with one shared token and in-memory state.
+  A public deployment needs https, per-user auth (Firebase App Check), a database
+  for sessions and a vector database for documents.
+- CI that runs the tests and a small eval on every change.
+- Tracing beyond the JSONL file (tokens, latency and tool calls per request are recorded).
+- Scanned PDFs (OCR), hybrid keyword + vector search, reranking.
+- An on-device model for small tasks, with the server as fallback.
+
+## Stack
+
+Python 3.10+, FastAPI, google-genai, Google ADK, pypdf · Kotlin, Jetpack Compose,
+Hilt, Firebase AI Logic, PDFBox-Android · Gemini 3.5 Flash-Lite, gemini-embedding-001

@@ -1,0 +1,124 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "started": "2026-12-10_1909",
+  "requests": 10,
+  "minutes": 2.0,
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "percent": 100,
+    "by_category": {
+      "basic": [
+        5,
+        5
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "basic-01",
+      "category": "basic",
+      "command": "page 3 se 7 nikalo",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "split_pdf",
+          "args": {
+            "ranges": [
+              {
+                "to": 7,
+                "from": 3
+              }
+            ],
+            "file": "input"
+          }
+        }
+      ],
+      "reply": "Maine report.pdf se page 3 se 7 extract kar diye hain.",
+      "seconds": 13.9
+    },
+    {
+      "id": "basic-02",
+      "category": "basic",
+      "command": "extract page 5",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "split_pdf",
+          "args": {
+            "ranges": [
+              {
+                "from": 5,
+                "to": 5
+              }
+            ],
+            "file": "input"
+          }
+        }
+      ],
+      "reply": "Page 5 has been extracted successfully from report.pdf.",
+      "seconds": 40.4
+    },
+    {
+      "id": "basic-03",
+      "category": "basic",
+      "command": "pehle 2 page alag karo",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "split_pdf",
+          "args": {
+            "ranges": [
+              {
+                "to": 2,
+                "from": 1
+              }
+            ],
+            "file": "input"
+          }
+        }
+      ],
+      "reply": "Pehle 2 pages alag karke ek nayi PDF file bana di gayi hai.",
+      "seconds": 13.8
+    },
+    {
+      "id": "basic-04",
+      "category": "basic",
+      "command": "is pdf ko compress karo",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "compress_pdf",
+          "args": {
+            "level": "recommended",
+            "file": "input"
+          }
+        }
+      ],
+      "reply": "मैंने report.pdf को compress कर दिया है। फ़ाइल का साइज़  2.4 MB से घटकर 900 KB रह गया है।",
+      "seconds": 25.2
+    },
+    {
+      "id": "basic-05",
+      "category": "basic",
+      "command": "pdf ka size bilkul chhota kar do, quality ki chinta nahi",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "compress_pdf",
+          "args": {
+            "file": "input",
+            "level": "extreme"
+          }
+        }
+      ],
+      "reply": "Maine report.pdf ka size bilkul chhota kar diya hai (original size 2.4 MB se ghatakar 900 KB kar diya hai).",
+      "seconds": 24.9
+    }
+  ]
+}

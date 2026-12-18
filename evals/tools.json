@@ -1,0 +1,246 @@
+[
+  {
+    "name": "get_pdf_info",
+    "description": "Get the page count and name of a PDF. Call this before split_pdf when the user refers to pages relative to the end (\"last 2 pages\", \"second half\").",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "File id from the workspace: 'input' for the user's PDF, or an id such as 'out_1' returned by an earlier tool."
+        }
+      },
+      "required": [
+        "file"
+      ]
+    }
+  },
+  {
+    "name": "split_pdf",
+    "description": "Extract page ranges from a PDF. Each range becomes one new PDF. To extract pages 3 to 7 as one file, pass a single range {from:3,to:7}. Pages are 1-based and inclusive. Returns the ids of the new files.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "File id from the workspace: 'input' for the user's PDF, or an id such as 'out_1' returned by an earlier tool."
+        },
+        "ranges": {
+          "type": "array",
+          "description": "Page ranges to extract, in output order.",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "integer",
+                "description": "First page, 1-based.",
+                "minimum": 1
+              },
+              "to": {
+                "type": "integer",
+                "description": "Last page, inclusive. Same as 'from' for a single page.",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ]
+          }
+        }
+      },
+      "required": [
+        "file",
+        "ranges"
+      ]
+    }
+  },
+  {
+    "name": "merge_pdfs",
+    "description": "Join two or more PDFs into one, in the order given. Returns the id of the merged file.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "description": "File ids in the order their pages should appear.",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "files"
+      ]
+    }
+  },
+  {
+    "name": "compress_pdf",
+    "description": "Make a PDF smaller by recompressing its images. Returns the new file id with the old and new size in bytes. Fails if the PDF is already optimized or is password protected (use unlock_pdf first).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "File id from the workspace: 'input' for the user's PDF, or an id such as 'out_1' returned by an earlier tool."
+        },
+        "level": {
+          "type": "string",
+          "description": "low = best quality, small saving; recommended = default; extreme = smallest file, visible quality loss. Use recommended unless the user asks for quality or for the smallest size.",
+          "enum": [
+            "low",
+            "recommended",
+            "extreme"
+          ]
+        }
+      },
+      "required": [
+        "file"
+      ]
+    }
+  },
+  {
+    "name": "add_watermark",
+    "description": "Stamp a text watermark on every page of a PDF. Returns the id of the watermarked file.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "File id from the workspace: 'input' for the user's PDF, or an id such as 'out_1' returned by an earlier tool."
+        },
+        "text": {
+          "type": "string",
+          "description": "Watermark text, e.g. CONFIDENTIAL."
+        },
+        "font_size": {
+          "type": "number",
+          "description": "Text size in points. Default 50."
+        },
+        "opacity": {
+          "type": "number",
+          "description": "0.0 (invisible) to 1.0 (solid). Default 0.5.",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rotation": {
+          "type": "number",
+          "description": "Angle in degrees. Default -45 (diagonal). Use 0 for horizontal."
+        }
+      },
+      "required": [
+        "file",
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "lock_pdf",
+    "description": "Protect a PDF with a password. The app asks the user for the password itself, so never ask for it in chat and never pass one. Returns the id of the locked file.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "File id from the workspace: 'input' for the user's PDF, or an id such as 'out_1' returned by an earlier tool."
+        }
+      },
+      "required": [
+        "file"
+      ]
+    }
+  },
+  {
+    "name": "unlock_pdf",
+    "description": "Remove the password from a PDF. The app asks the user for the current password itself, so never ask for it in chat. Use this when another tool reports that the PDF is password protected. Returns the id of the unlocked file.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "File id from the workspace: 'input' for the user's PDF, or an id such as 'out_1' returned by an earlier tool."
+        }
+      },
+      "required": [
+        "file"
+      ]
+    }
+  },
+  {
+    "name": "pdf_to_images",
+    "description": "Save every page of a PDF as a JPEG image in the phone gallery. Returns how many images were saved and where. The images are not workspace files and cannot be passed to other tools.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "File id from the workspace: 'input' for the user's PDF, or an id such as 'out_1' returned by an earlier tool."
+        }
+      },
+      "required": [
+        "file"
+      ]
+    }
+  },
+  {
+    "name": "find_pdfs",
+    "description": "Find PDF files on the phone's storage by file name. Returns up to 'limit' files, newest first, each with a workspace id (pdf_1, pdf_2, ...) that other tools accept. It only looks at file names: to check what is written inside the files, pass the returned ids to search_in_pdfs. Give several spellings and related words in 'query' because file names are messy (for insurance: \"insurance policy bima lic premium\"). Leave 'query' empty to list all PDFs when the user describes the content and not the name.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Words separated by spaces. A file matches if its name contains any one of them. Empty matches every PDF."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum files to return, 1 to 50. Default 20."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "search_in_pdfs",
+    "description": "Check whether a word or phrase is written inside PDFs. Runs on the phone; the document text is not sent anywhere. Pass many file ids in one call rather than one call per file. For each file returns status: found (with page numbers and match count), not_found, no_text (a scanned PDF with no selectable text, so it could not be checked), locked (password protected), not_searched (time ran out, call again with those ids) or error. The match ignores upper and lower case. Search one short phrase per call; for alternatives (\"android developer\" or \"android engineer\") call once per phrase.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "description": "Workspace file ids to search, at most 40.",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "text": {
+          "type": "string",
+          "description": "The word or phrase to look for, for example: android developer"
+        }
+      },
+      "required": [
+        "files",
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "open_pdf",
+    "description": "Open one PDF in the phone's PDF viewer so the user can read it. Call it only when the user's own words ask to open, show or view a file; never open a file just because you created or found it. Without this call nothing opens. One file per call. If several files fit and the user did not say which, open the best match and name the others in your reply.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "File id from the workspace: 'input' for the user's PDF, or an id such as 'out_1' returned by an earlier tool."
+        }
+      },
+      "required": [
+        "file"
+      ]
+    }
+  }
+]

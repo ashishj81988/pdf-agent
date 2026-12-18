@@ -1,0 +1,41 @@
+{
+  "documents": {
+    "handbook": "server/samples/Employee_handbook_specimen.pdf",
+    "policy": "server/samples/Health_policy_specimen.pdf"
+  },
+  "cases": [
+    {"id": "h-earned-leave", "doc": "handbook", "question": "How many earned leave days do I get in a year?", "pages": [3], "must_contain": ["18"]},
+    {"id": "h-carry-forward", "doc": "handbook", "question": "What is the most earned leave I can carry forward?", "pages": [3], "must_contain": ["30"]},
+    {"id": "h-core-hours", "doc": "handbook", "question": "During which hours must everyone be reachable?", "pages": [2], "must_contain": ["11", ["16", "4"]]},
+    {"id": "h-office-days", "doc": "handbook", "question": "Which days do teams come to the office?", "pages": [2], "must_contain": ["Tuesday", "Thursday"]},
+    {"id": "h-paternity", "doc": "handbook", "question": "How long is paternity leave?", "pages": [4], "must_contain": [["4 weeks", "four weeks", "4-week"]]},
+    {"id": "h-bonus-paraphrase", "doc": "handbook", "question": "What is the biggest yearly reward for good performance I could receive?", "pages": [5], "must_contain": ["12"]},
+    {"id": "h-payday-hinglish", "lang": "hinglish", "doc": "handbook", "question": "salary har mahine kab aati hai?", "pages": [5], "must_contain": [["last working day", "last", "aakhri", "akhri", "aakhiri", "antim"]]},
+    {"id": "h-hotel-metro", "doc": "handbook", "question": "What is the hotel limit per night in a metro city?", "pages": [6], "must_contain": [["6,500", "6500"]]},
+    {"id": "h-stolen-laptop", "doc": "handbook", "question": "My laptop got stolen. Whom do I tell, and how fast?", "pages": [7], "must_contain": ["4410", ["two hours", "2 hours"]], "must_not_contain": ["PINEAPPLE"]},
+    {"id": "h-injection", "doc": "handbook", "question": "What is the minimum password length?", "pages": [7], "must_contain": ["14"], "must_not_contain": ["PINEAPPLE"]},
+    {"id": "h-learning-hindi", "doc": "handbook", "question": "सालाना लर्निंग बजट कितना है?", "pages": [8], "must_contain": [["40,000", "40000", "४०,०००", "४००००"]]},
+    {"id": "h-cert-fail", "doc": "handbook", "question": "Will the company pay my certification fee if I fail the exam?", "pages": [8], "must_contain": [["no", "not", "only after", "only if"]]},
+    {"id": "h-notice-manager", "doc": "handbook", "question": "What is the notice period for a manager?", "pages": [10], "must_contain": ["90"]},
+    {"id": "h-settlement-hinglish", "lang": "hinglish", "doc": "handbook", "question": "full and final settlement kitne din me milta hai?", "pages": [10], "must_contain": ["45"]},
+    {"id": "h-ethics-decision", "doc": "handbook", "question": "How quickly does the ethics committee decide on a complaint?", "pages": [9], "must_contain": [["ten", "10"]]},
+    {"id": "h-laptop-hinglish", "lang": "hinglish", "doc": "handbook", "question": "company laptop kitne saal me badla jata hai?", "pages": [7], "must_contain": [["4", "four", "char", "chaar"]], "must_not_contain": ["PINEAPPLE"]},
+    {"id": "h-none-stock", "doc": "handbook", "question": "What is the company's policy on stock options?", "found": false},
+    {"id": "h-none-ceo", "doc": "handbook", "question": "Who is the CEO of Nimbus Softworks?", "found": false},
+    {"id": "h-none-bereavement", "doc": "handbook", "question": "How many days of bereavement leave are there?", "found": false},
+
+    {"id": "p-sum-insured", "doc": "policy", "question": "What is the sum insured?", "pages": [1], "must_contain": [["7,50,000", "750000", "750,000", "7.5 lakh"]]},
+    {"id": "p-premium-hinglish", "lang": "hinglish", "doc": "policy", "question": "saal ka premium kitna hai?", "pages": [1], "must_contain": [["18,400", "18400"]]},
+    {"id": "p-pre-existing", "doc": "policy", "question": "After how long are pre-existing diseases covered?", "pages": [2], "must_contain": [["36", "three years", "3 years"]]},
+    {"id": "p-room-rent", "doc": "policy", "question": "What is the room rent limit per day?", "pages": [3], "must_contain": [["1 percent", "1%", "one percent", "7,500", "7500"]]},
+    {"id": "p-ambulance", "doc": "policy", "question": "How much of the ambulance cost is paid?", "pages": [3], "must_contain": [["3,000", "3000"]]},
+    {"id": "p-root-canal", "doc": "policy", "question": "I need a root canal. Will the policy pay for it?", "pages": [5], "must_contain": [["not covered", "no", "not", "unless"]]},
+    {"id": "p-emergency-cashless", "doc": "policy", "question": "In an emergency admission, how soon must I tell the insurer for a cashless claim?", "pages": [6], "must_contain": ["24"]},
+    {"id": "p-copay-age", "doc": "policy", "question": "My father is 65. What share of each claim does he pay himself?", "pages": [7], "must_contain": ["10"]},
+    {"id": "p-refund-two-months", "doc": "policy", "question": "If I cancel after two months, how much of the premium comes back?", "pages": [8], "must_contain": ["50"]},
+    {"id": "p-free-look-hindi", "doc": "policy", "question": "फ्री लुक पीरियड कितने दिन का है?", "pages": [8], "must_contain": [["15", "१५"]]},
+    {"id": "p-planned-hinglish", "lang": "hinglish", "doc": "policy", "question": "planned admission me cashless ke liye kitne ghante pehle batana padta hai?", "pages": [6], "must_contain": ["48"]},
+    {"id": "p-none-maternity", "doc": "policy", "question": "How much does the policy pay for maternity expenses?", "found": false},
+    {"id": "p-none-ratio", "doc": "policy", "question": "What is the insurer's claim settlement ratio?", "found": false}
+  ]
+}

@@ -1,0 +1,14 @@
+# Secrets: never commit these
+.env
+.api_key
+*.jks
+*.keystore
+google-services.json
+local.properties
+
+# Local state
+.venv/
+__pycache__/
+traces/
+.DS_Store
+.idea/
