@@ -1,5 +1,7 @@
 # PDF Agent
 
+[![tests](https://github.com/ashishj81988/pdf-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/ashishj81988/pdf-agent/actions/workflows/tests.yml)
+
 An AI agent that works on PDFs from plain commands in English, Hindi or Hinglish
 ("page 3 se 7 nikalo phir compress karo"), and answers questions about a PDF with
 page numbers. Built inside a published Android PDF app as a debug-only feature,
@@ -126,7 +128,7 @@ merge, compress and so on), which is not part of this repo.
 - Deployment: the server runs on a laptop with one shared token and in-memory state.
   A public deployment needs https, per-user auth (Firebase App Check), a database
   for sessions and a vector database for documents.
-- CI that runs the tests and a small eval on every change.
+- CI runs the tests on every push, but no eval against the real model yet (that needs an API key in CI and a budget).
 - Tracing beyond the JSONL file (tokens, latency and tool calls per request are recorded).
 - Scanned PDFs (OCR), hybrid keyword + vector search, reranking.
 - An on-device model for small tasks, with the server as fallback.
