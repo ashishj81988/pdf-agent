@@ -110,3 +110,27 @@ command builds on the first step's output, and the reply is in the message's lan
 
 The server does not have to be running; the script loads the app in its own process.
 
+## Retrieval eval: which search finds the right page?
+
+`run_retrieval_eval.py` scores search alone, on `server/samples/Warehouse_manual_specimen.pdf`:
+37 pages, one clause a page, pages that look alike and carry many codes. 60 questions in four
+groups: an exact code, a paraphrase that shares no key word with the page, Hinglish or Hindi
+about the English page, and plain wording.
+
+```
+cd server && source .venv/bin/activate
+python ../evals/run_retrieval_eval.py --mode bm25   # keyword search only: no key, no network
+python ../evals/run_retrieval_eval.py               # all four methods
+```
+
+Embeddings are cached in `evals/.cache/` (git-ignored) after the first run, so later runs
+and experiments need no API.
+
+The questions are split into `dev` (36) and `test` (24). The way of combining keyword and
+vector search was chosen on dev only. Test was written first and used once. That split is
+why the README can say the hybrid method did not earn its place: 36/36 on dev, 22/24 on
+test, against 23/24 for plain vector search.
+
+In the two earlier result files of 20 December, the column called `hybrid` is the method
+now called `rrf`.
+

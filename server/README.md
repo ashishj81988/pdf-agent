@@ -44,7 +44,7 @@ cd server
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env          # set GOOGLE_API_KEY and AGENT_SERVER_TOKEN
-python3 -m unittest discover -s tests -v      # 53 tests, no key needed
+python3 -m unittest discover -s tests -v      # 67 tests, no key needed
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
@@ -120,6 +120,7 @@ Measure it: `python ../evals/run_rag_eval.py` (30 questions; see `evals/README.m
 - `app/llm.py`: the only file that knows about Gemini
 - `app/sessions.py`: conversations in memory
 - `app/rag.py`: chunking, embeddings, search and the grounded answer
+- `app/search.py`: keyword search (BM25) and rank fusion; `RAG_SEARCH=hybrid` turns hybrid search on
 - `app/chat.py`: the standalone chat and its agent loop
 - `app/pdf_tools.py`: the PDF tools on the server, and `ask_pdf`
 - `app/web/index.html`: the one-file web page
@@ -135,5 +136,5 @@ Measure it: `python ../evals/run_rag_eval.py` (30 questions; see `evals/README.m
 - No rate limiting per user.
 - RAG: vectors live in memory and every chunk is compared on each question. Beyond
   a few PDFs that needs a vector database (pgvector, Qdrant). Scanned PDFs need OCR
-  first. Search is by meaning only; exact codes and names do better with keyword
-  search added (hybrid search).
+  first. Search is by meaning by default; keyword and hybrid search exist
+  (`RAG_SEARCH`), and the retrieval eval explains why they are not the default.

@@ -110,6 +110,31 @@ agent's steps when a case raised an error, so the cause was lost; it does now. L
 the same file 400 times and reading it back found no unreadable file. Until it shows up
 again with its steps recorded, it stays an open item, not a fixed one.
 
+**Search: by meaning, by words, or both?** (60 questions about a 37-page manual whose pages
+look alike and are full of codes; only the search is scored, not the answer)
+
+| Method | Right page first, dev (36) | Right page first, test (24) | In the top three, all 60 |
+|---|---|---|---|
+| Vector (embeddings) | 32 | 23 | 60 |
+| Keyword (BM25) | 21 | 12 | 33 |
+| Both, merged by rank (RRF) | 29 | 16 | 55 |
+| Vector + small keyword bonus | 36 | 22 | 60 |
+
+"Dev" questions were used while choosing how to combine the two searches; "test" questions
+were written before that and only used once, to report.
+
+- Keyword search is perfect on codes ("What is TL-88?") and nearly blind on paraphrases
+  and on Hindi questions about an English page. Vector search is the reverse, and weaker
+  only on codes (8 of 12 first on dev, though always in the top three).
+- The textbook way to combine them, reciprocal rank fusion, made things worse. It
+  compares positions, so a page that shares a few common words with the question gets as
+  much credit as a page that matches a rare code.
+- Adding a small keyword bonus to the vector score fixed every dev question (32 to 36)
+  and then did not beat plain vector search on the test questions (22 against 23). The
+  gain was fitted to the questions I tuned on.
+- So the server's default stays vector search. Hybrid is there as an option, with this
+  measurement next to it.
+
 What the runs taught me:
 
 - **My first judge was too lenient.** It checked the script of the answer, not the
@@ -130,7 +155,7 @@ the model's decisions with fake tools, not whether a PDF was split correctly.
 cd server
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python3 -m unittest discover -s tests -v        # 53 tests, no API key needed
+python3 -m unittest discover -s tests -v        # 67 tests, no API key needed
 python ../evals/run_rag_eval.py --selfcheck     # checks the eval's judge, no API key needed
 ```
 
@@ -159,7 +184,7 @@ merge, compress and so on), which is not part of this repo.
   for sessions and a vector database for documents.
 - CI runs the tests on every push, but no eval against the real model yet (that needs an API key in CI and a budget).
 - Tracing beyond the JSONL file (tokens, latency and tool calls per request are recorded).
-- Scanned PDFs (OCR), hybrid keyword + vector search, reranking.
+- Scanned PDFs (OCR), reranking, a vector database (vectors are compared one by one in memory).
 - An on-device model for small tasks, with the server as fallback.
 
 ## Stack

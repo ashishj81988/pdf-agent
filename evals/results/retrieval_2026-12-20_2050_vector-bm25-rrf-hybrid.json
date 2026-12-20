@@ -1,0 +1,1048 @@
+{
+ "embed_model": "gemini-embedding-001",
+ "chunk_chars": 800,
+ "summary": {
+  "dev": {
+   "vector": {
+    "all": {
+     "hit@1": 32,
+     "hit@3": 36,
+     "mrr": 0.94,
+     "of": 36
+    },
+    "code": {
+     "hit@1": 8,
+     "hit@3": 12,
+     "mrr": 0.819,
+     "of": 12
+    },
+    "paraphrase": {
+     "hit@1": 12,
+     "hit@3": 12,
+     "mrr": 1.0,
+     "of": 12
+    },
+    "other-language": {
+     "hit@1": 6,
+     "hit@3": 6,
+     "mrr": 1.0,
+     "of": 6
+    },
+    "plain": {
+     "hit@1": 6,
+     "hit@3": 6,
+     "mrr": 1.0,
+     "of": 6
+    }
+   },
+   "bm25": {
+    "all": {
+     "hit@1": 21,
+     "hit@3": 21,
+     "mrr": 0.589,
+     "of": 36
+    },
+    "code": {
+     "hit@1": 12,
+     "hit@3": 12,
+     "mrr": 1.0,
+     "of": 12
+    },
+    "paraphrase": {
+     "hit@1": 2,
+     "hit@3": 2,
+     "mrr": 0.183,
+     "of": 12
+    },
+    "other-language": {
+     "hit@1": 1,
+     "hit@3": 1,
+     "mrr": 0.167,
+     "of": 6
+    },
+    "plain": {
+     "hit@1": 6,
+     "hit@3": 6,
+     "mrr": 1.0,
+     "of": 6
+    }
+   },
+   "rrf": {
+    "all": {
+     "hit@1": 29,
+     "hit@3": 33,
+     "mrr": 0.866,
+     "of": 36
+    },
+    "code": {
+     "hit@1": 12,
+     "hit@3": 12,
+     "mrr": 1.0,
+     "of": 12
+    },
+    "paraphrase": {
+     "hit@1": 5,
+     "hit@3": 9,
+     "mrr": 0.598,
+     "of": 12
+    },
+    "other-language": {
+     "hit@1": 6,
+     "hit@3": 6,
+     "mrr": 1.0,
+     "of": 6
+    },
+    "plain": {
+     "hit@1": 6,
+     "hit@3": 6,
+     "mrr": 1.0,
+     "of": 6
+    }
+   },
+   "hybrid": {
+    "all": {
+     "hit@1": 36,
+     "hit@3": 36,
+     "mrr": 1.0,
+     "of": 36
+    },
+    "code": {
+     "hit@1": 12,
+     "hit@3": 12,
+     "mrr": 1.0,
+     "of": 12
+    },
+    "paraphrase": {
+     "hit@1": 12,
+     "hit@3": 12,
+     "mrr": 1.0,
+     "of": 12
+    },
+    "other-language": {
+     "hit@1": 6,
+     "hit@3": 6,
+     "mrr": 1.0,
+     "of": 6
+    },
+    "plain": {
+     "hit@1": 6,
+     "hit@3": 6,
+     "mrr": 1.0,
+     "of": 6
+    }
+   }
+  },
+  "test": {
+   "vector": {
+    "all": {
+     "hit@1": 23,
+     "hit@3": 24,
+     "mrr": 0.979,
+     "of": 24
+    },
+    "code": {
+     "hit@1": 8,
+     "hit@3": 8,
+     "mrr": 1.0,
+     "of": 8
+    },
+    "paraphrase": {
+     "hit@1": 8,
+     "hit@3": 8,
+     "mrr": 1.0,
+     "of": 8
+    },
+    "other-language": {
+     "hit@1": 4,
+     "hit@3": 4,
+     "mrr": 1.0,
+     "of": 4
+    },
+    "plain": {
+     "hit@1": 3,
+     "hit@3": 4,
+     "mrr": 0.875,
+     "of": 4
+    }
+   },
+   "bm25": {
+    "all": {
+     "hit@1": 12,
+     "hit@3": 12,
+     "mrr": 0.51,
+     "of": 24
+    },
+    "code": {
+     "hit@1": 8,
+     "hit@3": 8,
+     "mrr": 1.0,
+     "of": 8
+    },
+    "paraphrase": {
+     "hit@1": 0,
+     "hit@3": 0,
+     "mrr": 0.031,
+     "of": 8
+    },
+    "other-language": {
+     "hit@1": 0,
+     "hit@3": 0,
+     "mrr": 0.0,
+     "of": 4
+    },
+    "plain": {
+     "hit@1": 4,
+     "hit@3": 4,
+     "mrr": 1.0,
+     "of": 4
+    }
+   },
+   "rrf": {
+    "all": {
+     "hit@1": 16,
+     "hit@3": 22,
+     "mrr": 0.774,
+     "of": 24
+    },
+    "code": {
+     "hit@1": 8,
+     "hit@3": 8,
+     "mrr": 1.0,
+     "of": 8
+    },
+    "paraphrase": {
+     "hit@1": 1,
+     "hit@3": 6,
+     "mrr": 0.406,
+     "of": 8
+    },
+    "other-language": {
+     "hit@1": 3,
+     "hit@3": 4,
+     "mrr": 0.833,
+     "of": 4
+    },
+    "plain": {
+     "hit@1": 4,
+     "hit@3": 4,
+     "mrr": 1.0,
+     "of": 4
+    }
+   },
+   "hybrid": {
+    "all": {
+     "hit@1": 22,
+     "hit@3": 24,
+     "mrr": 0.951,
+     "of": 24
+    },
+    "code": {
+     "hit@1": 8,
+     "hit@3": 8,
+     "mrr": 1.0,
+     "of": 8
+    },
+    "paraphrase": {
+     "hit@1": 7,
+     "hit@3": 8,
+     "mrr": 0.917,
+     "of": 8
+    },
+    "other-language": {
+     "hit@1": 4,
+     "hit@3": 4,
+     "mrr": 1.0,
+     "of": 4
+    },
+    "plain": {
+     "hit@1": 3,
+     "hit@3": 4,
+     "mrr": 0.875,
+     "of": 4
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "code-clause-12.3",
+   "group": "code",
+   "split": "dev",
+   "question": "What does clause WH-12.3 say?",
+   "page": 35,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "code-clause-5.2",
+   "group": "code",
+   "split": "dev",
+   "question": "Summarise WH-5.2",
+   "page": 14,
+   "rank": {
+    "vector": 2,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "code-grn-4",
+   "group": "code",
+   "split": "dev",
+   "question": "What is form GRN-4 used for?",
+   "page": 4,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "code-tl-88",
+   "group": "code",
+   "split": "dev",
+   "question": "What is TL-88?",
+   "page": 10,
+   "rank": {
+    "vector": 3,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "code-ext-3120",
+   "group": "code",
+   "split": "dev",
+   "question": "Who answers extension 3120?",
+   "page": 15,
+   "rank": {
+    "vector": 2,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "code-k1-k6",
+   "group": "code",
+   "split": "dev",
+   "question": "What are K1 to K6?",
+   "page": 20,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "code-dn-2026",
+   "group": "code",
+   "split": "dev",
+   "question": "What is the DN-2026 series?",
+   "page": 6,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "code-location",
+   "group": "code",
+   "split": "dev",
+   "question": "What does B-07-12-3 mean?",
+   "page": 8,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "code-dock-6",
+   "group": "code",
+   "split": "dev",
+   "question": "What leaves from Dock 6 at 18:45?",
+   "page": 22,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "code-clause-10.3",
+   "group": "code",
+   "split": "dev",
+   "question": "WH-10.3 approval limits",
+   "page": 29,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "code-hs",
+   "group": "code",
+   "split": "dev",
+   "question": "Where is the HS code needed?",
+   "page": 24,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "code-zone-d",
+   "group": "code",
+   "split": "dev",
+   "question": "What is in Zone D?",
+   "page": 18,
+   "rank": {
+    "vector": 2,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-chilled",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "How chilled must the refrigerated area be?",
+   "page": 10,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-deep-freeze",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "How long may someone stay in the deep freeze before resting?",
+   "page": 11,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-puffed-cell",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "What do I do with a puffed-up power cell?",
+   "page": 14,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-inventory-fix",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "Who signs off a large correction to the inventory figures?",
+   "page": 29,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 5,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-lift-truck",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "How fast may lift trucks travel indoors?",
+   "page": 30,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-evacuation",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "Where do people gather when the building is evacuated?",
+   "page": 33,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-same-day",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "How late can a purchase be placed and still go out today?",
+   "page": 22,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 7,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-sent-back",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "What happens to something a buyer sends back?",
+   "page": 25,
+   "rank": {
+    "vector": 1,
+    "bm25": 5,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-expensive",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "How are costly products protected from theft?",
+   "page": 18,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-extra-hours",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "How much more do staff earn for staying past their normal hours?",
+   "page": 37,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-guest",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "What must a guest do on arriving at the premises?",
+   "page": 3,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "para-slot-check",
+   "group": "paraphrase",
+   "split": "dev",
+   "question": "How often is each storage slot checked against the records?",
+   "page": 27,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": null,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "lang-cold-room",
+   "group": "other-language",
+   "split": "dev",
+   "question": "thande kamre ka taapmaan kitna rakhna hai?",
+   "page": 10,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "lang-forklift",
+   "group": "other-language",
+   "split": "dev",
+   "question": "forklift kitni tez chala sakte hain building ke andar?",
+   "page": 30,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "lang-overtime",
+   "group": "other-language",
+   "split": "dev",
+   "question": "zyada ghante kaam karne par kitna paisa milta hai?",
+   "page": 37,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "lang-fire-hindi",
+   "group": "other-language",
+   "split": "dev",
+   "question": "आग लगने पर सबको कहाँ इकट्ठा होना है?",
+   "page": 33,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "lang-return",
+   "group": "other-language",
+   "split": "dev",
+   "question": "grahak ka wapas bheja hua saamaan aane par kya karte hain?",
+   "page": 25,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "lang-visitor-hindi",
+   "group": "other-language",
+   "split": "dev",
+   "question": "बाहर से आने वाले व्यक्ति को गेट पर क्या करना होता है?",
+   "page": 3,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "plain-flammable",
+   "group": "plain",
+   "split": "dev",
+   "question": "How much flammable liquid may be kept on site?",
+   "page": 13,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "plain-stocktake",
+   "group": "plain",
+   "split": "dev",
+   "question": "When is the annual stocktake?",
+   "page": 28,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "plain-wrong-picks",
+   "group": "plain",
+   "split": "dev",
+   "question": "How many wrong picks are allowed per thousand lines?",
+   "page": 17,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "plain-weight-5",
+   "group": "plain",
+   "split": "dev",
+   "question": "What happens if a parcel's weight is off by more than 5 percent?",
+   "page": 19,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "plain-three-alarms",
+   "group": "plain",
+   "split": "dev",
+   "question": "What happens after three alarms from one unit in a week?",
+   "page": 12,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "plain-fire-drill",
+   "group": "plain",
+   "split": "dev",
+   "question": "When are fire drills held?",
+   "page": 33,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-code-01",
+   "group": "code",
+   "split": "test",
+   "question": "What is clause WH-9.2 about?",
+   "page": 26,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-code-02",
+   "group": "code",
+   "split": "test",
+   "question": "Explain WH-3.3",
+   "page": 9,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-code-03",
+   "group": "code",
+   "split": "test",
+   "question": "WH-13.1 handover note",
+   "page": 36,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-code-04",
+   "group": "code",
+   "split": "test",
+   "question": "What is kept at minus 18 degrees?",
+   "page": 11,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-code-05",
+   "group": "code",
+   "split": "test",
+   "question": "What is the 400 litres limit?",
+   "page": 13,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-code-06",
+   "group": "code",
+   "split": "test",
+   "question": "What is the rule about 12 hours in a day?",
+   "page": 37,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-code-07",
+   "group": "code",
+   "split": "test",
+   "question": "Which clause mentions Gate 2?",
+   "page": 3,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-code-08",
+   "group": "code",
+   "split": "test",
+   "question": "What is put in the sand bin near Dock 4?",
+   "page": 14,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-para-09",
+   "group": "paraphrase",
+   "split": "test",
+   "question": "What do we do with boxes that show up squashed or soaked?",
+   "page": 5,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-para-10",
+   "group": "paraphrase",
+   "split": "test",
+   "question": "Where do the best-selling products live in the building?",
+   "page": 9,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-para-11",
+   "group": "paraphrase",
+   "split": "test",
+   "question": "What is done when a small amount of chemical is knocked over?",
+   "page": 15,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-para-12",
+   "group": "paraphrase",
+   "split": "test",
+   "question": "How do we catch customers cheating on refunds?",
+   "page": 26,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-para-13",
+   "group": "paraphrase",
+   "split": "test",
+   "question": "When does the whole inventory get checked once a year?",
+   "page": 28,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": null,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-para-14",
+   "group": "paraphrase",
+   "split": "test",
+   "question": "What gear is needed for a job high above the floor?",
+   "page": 35,
+   "rank": {
+    "vector": 1,
+    "bm25": 4,
+    "rrf": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-para-15",
+   "group": "paraphrase",
+   "split": "test",
+   "question": "Who looks after someone who gets hurt?",
+   "page": 34,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-para-16",
+   "group": "paraphrase",
+   "split": "test",
+   "question": "Which box does the computer choose for an order?",
+   "page": 20,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 4,
+    "hybrid": 3
+   }
+  },
+  {
+   "id": "held-othe-17",
+   "group": "other-language",
+   "split": "test",
+   "question": "toota hua ya geela carton aaye to kya karna hai?",
+   "page": 5,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-othe-18",
+   "group": "other-language",
+   "split": "test",
+   "question": "sabse zyada bikne wale saamaan kahan rakhe jaate hain?",
+   "page": 9,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-othe-19",
+   "group": "other-language",
+   "split": "test",
+   "question": "ऊँचाई पर काम करने के लिए क्या ज़रूरी है?",
+   "page": 35,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-othe-20",
+   "group": "other-language",
+   "split": "test",
+   "question": "kisi ko chot lag jaye to kya karna hai?",
+   "page": 34,
+   "rank": {
+    "vector": 1,
+    "bm25": null,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-plai-21",
+   "group": "plain",
+   "split": "test",
+   "question": "When are goods received on Saturdays?",
+   "page": 2,
+   "rank": {
+    "vector": 2,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "id": "held-plai-22",
+   "group": "plain",
+   "split": "test",
+   "question": "How soon must received stock be put away?",
+   "page": 7,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-plai-23",
+   "group": "plain",
+   "split": "test",
+   "question": "How often are orders released for picking?",
+   "page": 16,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "held-plai-24",
+   "group": "plain",
+   "split": "test",
+   "question": "Who signs the manifest?",
+   "page": 23,
+   "rank": {
+    "vector": 1,
+    "bm25": 1,
+    "rrf": 1,
+    "hybrid": 1
+   }
+  }
+ ]
+}

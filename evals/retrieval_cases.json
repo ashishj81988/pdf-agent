@@ -1,0 +1,426 @@
+{
+ "document": "server/samples/Warehouse_manual_specimen.pdf",
+ "note": "Each case names the clause whose page should be found. Groups: code = an exact id or code, paraphrase = no key word shared with the page, other-language = Hinglish or Hindi about an English page, plain = ordinary wording. split: dev = questions used while choosing how to search; test = questions written before any tuning and only used to report.",
+ "cases": [
+  {
+   "id": "code-clause-12.3",
+   "group": "code",
+   "clause": "WH-12.3",
+   "question": "What does clause WH-12.3 say?",
+   "split": "dev"
+  },
+  {
+   "id": "code-clause-5.2",
+   "group": "code",
+   "clause": "WH-5.2",
+   "question": "Summarise WH-5.2",
+   "split": "dev"
+  },
+  {
+   "id": "code-grn-4",
+   "group": "code",
+   "clause": "WH-2.1",
+   "question": "What is form GRN-4 used for?",
+   "split": "dev"
+  },
+  {
+   "id": "code-tl-88",
+   "group": "code",
+   "clause": "WH-4.1",
+   "question": "What is TL-88?",
+   "split": "dev"
+  },
+  {
+   "id": "code-ext-3120",
+   "group": "code",
+   "clause": "WH-5.3",
+   "question": "Who answers extension 3120?",
+   "split": "dev"
+  },
+  {
+   "id": "code-k1-k6",
+   "group": "code",
+   "clause": "WH-7.2",
+   "question": "What are K1 to K6?",
+   "split": "dev"
+  },
+  {
+   "id": "code-dn-2026",
+   "group": "code",
+   "clause": "WH-2.3",
+   "question": "What is the DN-2026 series?",
+   "split": "dev"
+  },
+  {
+   "id": "code-location",
+   "group": "code",
+   "clause": "WH-3.2",
+   "question": "What does B-07-12-3 mean?",
+   "split": "dev"
+  },
+  {
+   "id": "code-dock-6",
+   "group": "code",
+   "clause": "WH-8.1",
+   "question": "What leaves from Dock 6 at 18:45?",
+   "split": "dev"
+  },
+  {
+   "id": "code-clause-10.3",
+   "group": "code",
+   "clause": "WH-10.3",
+   "question": "WH-10.3 approval limits",
+   "split": "dev"
+  },
+  {
+   "id": "code-hs",
+   "group": "code",
+   "clause": "WH-8.3",
+   "question": "Where is the HS code needed?",
+   "split": "dev"
+  },
+  {
+   "id": "code-zone-d",
+   "group": "code",
+   "clause": "WH-6.3",
+   "question": "What is in Zone D?",
+   "split": "dev"
+  },
+  {
+   "id": "para-chilled",
+   "group": "paraphrase",
+   "clause": "WH-4.1",
+   "question": "How chilled must the refrigerated area be?",
+   "split": "dev"
+  },
+  {
+   "id": "para-deep-freeze",
+   "group": "paraphrase",
+   "clause": "WH-4.2",
+   "question": "How long may someone stay in the deep freeze before resting?",
+   "split": "dev"
+  },
+  {
+   "id": "para-puffed-cell",
+   "group": "paraphrase",
+   "clause": "WH-5.2",
+   "question": "What do I do with a puffed-up power cell?",
+   "split": "dev"
+  },
+  {
+   "id": "para-inventory-fix",
+   "group": "paraphrase",
+   "clause": "WH-10.3",
+   "question": "Who signs off a large correction to the inventory figures?",
+   "split": "dev"
+  },
+  {
+   "id": "para-lift-truck",
+   "group": "paraphrase",
+   "clause": "WH-11.1",
+   "question": "How fast may lift trucks travel indoors?",
+   "split": "dev"
+  },
+  {
+   "id": "para-evacuation",
+   "group": "paraphrase",
+   "clause": "WH-12.1",
+   "question": "Where do people gather when the building is evacuated?",
+   "split": "dev"
+  },
+  {
+   "id": "para-same-day",
+   "group": "paraphrase",
+   "clause": "WH-8.1",
+   "question": "How late can a purchase be placed and still go out today?",
+   "split": "dev"
+  },
+  {
+   "id": "para-sent-back",
+   "group": "paraphrase",
+   "clause": "WH-9.1",
+   "question": "What happens to something a buyer sends back?",
+   "split": "dev"
+  },
+  {
+   "id": "para-expensive",
+   "group": "paraphrase",
+   "clause": "WH-6.3",
+   "question": "How are costly products protected from theft?",
+   "split": "dev"
+  },
+  {
+   "id": "para-extra-hours",
+   "group": "paraphrase",
+   "clause": "WH-13.2",
+   "question": "How much more do staff earn for staying past their normal hours?",
+   "split": "dev"
+  },
+  {
+   "id": "para-guest",
+   "group": "paraphrase",
+   "clause": "WH-1.2",
+   "question": "What must a guest do on arriving at the premises?",
+   "split": "dev"
+  },
+  {
+   "id": "para-slot-check",
+   "group": "paraphrase",
+   "clause": "WH-10.1",
+   "question": "How often is each storage slot checked against the records?",
+   "split": "dev"
+  },
+  {
+   "id": "lang-cold-room",
+   "group": "other-language",
+   "clause": "WH-4.1",
+   "question": "thande kamre ka taapmaan kitna rakhna hai?",
+   "split": "dev"
+  },
+  {
+   "id": "lang-forklift",
+   "group": "other-language",
+   "clause": "WH-11.1",
+   "question": "forklift kitni tez chala sakte hain building ke andar?",
+   "split": "dev"
+  },
+  {
+   "id": "lang-overtime",
+   "group": "other-language",
+   "clause": "WH-13.2",
+   "question": "zyada ghante kaam karne par kitna paisa milta hai?",
+   "split": "dev"
+  },
+  {
+   "id": "lang-fire-hindi",
+   "group": "other-language",
+   "clause": "WH-12.1",
+   "question": "आग लगने पर सबको कहाँ इकट्ठा होना है?",
+   "split": "dev"
+  },
+  {
+   "id": "lang-return",
+   "group": "other-language",
+   "clause": "WH-9.1",
+   "question": "grahak ka wapas bheja hua saamaan aane par kya karte hain?",
+   "split": "dev"
+  },
+  {
+   "id": "lang-visitor-hindi",
+   "group": "other-language",
+   "clause": "WH-1.2",
+   "question": "बाहर से आने वाले व्यक्ति को गेट पर क्या करना होता है?",
+   "split": "dev"
+  },
+  {
+   "id": "plain-flammable",
+   "group": "plain",
+   "clause": "WH-5.1",
+   "question": "How much flammable liquid may be kept on site?",
+   "split": "dev"
+  },
+  {
+   "id": "plain-stocktake",
+   "group": "plain",
+   "clause": "WH-10.2",
+   "question": "When is the annual stocktake?",
+   "split": "dev"
+  },
+  {
+   "id": "plain-wrong-picks",
+   "group": "plain",
+   "clause": "WH-6.2",
+   "question": "How many wrong picks are allowed per thousand lines?",
+   "split": "dev"
+  },
+  {
+   "id": "plain-weight-5",
+   "group": "plain",
+   "clause": "WH-7.1",
+   "question": "What happens if a parcel's weight is off by more than 5 percent?",
+   "split": "dev"
+  },
+  {
+   "id": "plain-three-alarms",
+   "group": "plain",
+   "clause": "WH-4.3",
+   "question": "What happens after three alarms from one unit in a week?",
+   "split": "dev"
+  },
+  {
+   "id": "plain-fire-drill",
+   "group": "plain",
+   "clause": "WH-12.1",
+   "question": "When are fire drills held?",
+   "split": "dev"
+  },
+  {
+   "id": "held-code-01",
+   "group": "code",
+   "clause": "WH-9.2",
+   "question": "What is clause WH-9.2 about?",
+   "split": "test"
+  },
+  {
+   "id": "held-code-02",
+   "group": "code",
+   "clause": "WH-3.3",
+   "question": "Explain WH-3.3",
+   "split": "test"
+  },
+  {
+   "id": "held-code-03",
+   "group": "code",
+   "clause": "WH-13.1",
+   "question": "WH-13.1 handover note",
+   "split": "test"
+  },
+  {
+   "id": "held-code-04",
+   "group": "code",
+   "clause": "WH-4.2",
+   "question": "What is kept at minus 18 degrees?",
+   "split": "test"
+  },
+  {
+   "id": "held-code-05",
+   "group": "code",
+   "clause": "WH-5.1",
+   "question": "What is the 400 litres limit?",
+   "split": "test"
+  },
+  {
+   "id": "held-code-06",
+   "group": "code",
+   "clause": "WH-13.2",
+   "question": "What is the rule about 12 hours in a day?",
+   "split": "test"
+  },
+  {
+   "id": "held-code-07",
+   "group": "code",
+   "clause": "WH-1.2",
+   "question": "Which clause mentions Gate 2?",
+   "split": "test"
+  },
+  {
+   "id": "held-code-08",
+   "group": "code",
+   "clause": "WH-5.2",
+   "question": "What is put in the sand bin near Dock 4?",
+   "split": "test"
+  },
+  {
+   "id": "held-para-09",
+   "group": "paraphrase",
+   "clause": "WH-2.2",
+   "question": "What do we do with boxes that show up squashed or soaked?",
+   "split": "test"
+  },
+  {
+   "id": "held-para-10",
+   "group": "paraphrase",
+   "clause": "WH-3.3",
+   "question": "Where do the best-selling products live in the building?",
+   "split": "test"
+  },
+  {
+   "id": "held-para-11",
+   "group": "paraphrase",
+   "clause": "WH-5.3",
+   "question": "What is done when a small amount of chemical is knocked over?",
+   "split": "test"
+  },
+  {
+   "id": "held-para-12",
+   "group": "paraphrase",
+   "clause": "WH-9.2",
+   "question": "How do we catch customers cheating on refunds?",
+   "split": "test"
+  },
+  {
+   "id": "held-para-13",
+   "group": "paraphrase",
+   "clause": "WH-10.2",
+   "question": "When does the whole inventory get checked once a year?",
+   "split": "test"
+  },
+  {
+   "id": "held-para-14",
+   "group": "paraphrase",
+   "clause": "WH-12.3",
+   "question": "What gear is needed for a job high above the floor?",
+   "split": "test"
+  },
+  {
+   "id": "held-para-15",
+   "group": "paraphrase",
+   "clause": "WH-12.2",
+   "question": "Who looks after someone who gets hurt?",
+   "split": "test"
+  },
+  {
+   "id": "held-para-16",
+   "group": "paraphrase",
+   "clause": "WH-7.2",
+   "question": "Which box does the computer choose for an order?",
+   "split": "test"
+  },
+  {
+   "id": "held-othe-17",
+   "group": "other-language",
+   "clause": "WH-2.2",
+   "question": "toota hua ya geela carton aaye to kya karna hai?",
+   "split": "test"
+  },
+  {
+   "id": "held-othe-18",
+   "group": "other-language",
+   "clause": "WH-3.3",
+   "question": "sabse zyada bikne wale saamaan kahan rakhe jaate hain?",
+   "split": "test"
+  },
+  {
+   "id": "held-othe-19",
+   "group": "other-language",
+   "clause": "WH-12.3",
+   "question": "ऊँचाई पर काम करने के लिए क्या ज़रूरी है?",
+   "split": "test"
+  },
+  {
+   "id": "held-othe-20",
+   "group": "other-language",
+   "clause": "WH-12.2",
+   "question": "kisi ko chot lag jaye to kya karna hai?",
+   "split": "test"
+  },
+  {
+   "id": "held-plai-21",
+   "group": "plain",
+   "clause": "WH-1.1",
+   "question": "When are goods received on Saturdays?",
+   "split": "test"
+  },
+  {
+   "id": "held-plai-22",
+   "group": "plain",
+   "clause": "WH-3.1",
+   "question": "How soon must received stock be put away?",
+   "split": "test"
+  },
+  {
+   "id": "held-plai-23",
+   "group": "plain",
+   "clause": "WH-6.1",
+   "question": "How often are orders released for picking?",
+   "split": "test"
+  },
+  {
+   "id": "held-plai-24",
+   "group": "plain",
+   "clause": "WH-8.2",
+   "question": "Who signs the manifest?",
+   "split": "test"
+  }
+ ]
+}

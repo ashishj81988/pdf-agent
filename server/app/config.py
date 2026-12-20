@@ -39,6 +39,12 @@ EMBED_DIMENSIONS = int(os.environ.get("AGENT_EMBED_DIMENSIONS", "768"))
 RAG_CHUNK_CHARS = int(os.environ.get("RAG_CHUNK_CHARS", "800"))
 RAG_CHUNK_OVERLAP = int(os.environ.get("RAG_CHUNK_OVERLAP", "120"))
 RAG_TOP_K = int(os.environ.get("RAG_TOP_K", "4"))  # passages given to the model per question
+# "vector", "bm25", "hybrid" or "rrf". The retrieval eval (evals/run_retrieval_eval.py) found no gain
+# from hybrid on questions it was not tuned on, so the default stays "vector".
+RAG_SEARCH = os.environ.get("RAG_SEARCH", "vector")
+# The most a word match can add to a cosine score in hybrid mode. Cosine scores of neighbouring
+# passages differ by about 0.04 here, so a bonus much above that overrules the meaning score.
+RAG_HYBRID_ALPHA = float(os.environ.get("RAG_HYBRID_ALPHA", "0.03"))
 RAG_MAX_BYTES = 20 * 1024 * 1024
 RAG_MAX_PAGES = 300
 RAG_MAX_DOCUMENTS = 50

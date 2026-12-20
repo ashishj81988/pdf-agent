@@ -24,6 +24,7 @@ from google.genai import types
 from pypdf import PdfReader
 
 from . import config
+from .search import Bm25, ranking, reciprocal_rank_fusion
 
 ANSWER_PROMPT = """You answer questions about one PDF document.
 
@@ -156,6 +157,10 @@ class GeminiEmbedder:
     async def embed_query(self, text: str) -> list[float]:
         return (await self._embed([text], "RETRIEVAL_QUERY"))[0]
 
+    async def embed_queries(self, texts: list[str]) -> list[list[float]]:
+        """Many questions in one request: for evals, where a call per question would be slow."""
+        return await self._embed(texts, "RETRIEVAL_QUERY")
+
 
 # -------------------------------------------------------------------------- search
 
@@ -173,12 +178,39 @@ class Document:
     chunks: list[Chunk]
     vectors: list[list[float]]
     last_used: float = field(default_factory=time.time)
+    _bm25: Bm25 | None = field(default=None, repr=False)  # built on the first keyword search
 
-    def search(self, query_vector: list[float], k: int) -> list[Hit]:
-        """Compare with every chunk. Fine for one PDF; millions of chunks need a vector database."""
-        scored = [Hit(chunk, sum(a * b for a, b in zip(vector, query_vector)))
-                  for chunk, vector in zip(self.chunks, self.vectors)]
-        return sorted(scored, key=lambda h: h.score, reverse=True)[:k]
+    def search(self, query_vector: list[float] | None, k: int, query_text: str = "", mode: str = "") -> list[Hit]:
+        """mode: "vector" (by meaning), "bm25" (by words), "hybrid" (meaning, plus a small bonus
+        for matching words) or "rrf" (the two rankings merged by position).
+
+        Every chunk is compared on each question. Fine for one PDF; millions of chunks
+        need a vector database with an index.
+        """
+        mode = mode or config.RAG_SEARCH
+        if mode != "vector" and not query_text:
+            mode = "vector"  # nothing to match words against
+        cosine = ([sum(a * b for a, b in zip(vector, query_vector)) for vector in self.vectors]
+                  if mode != "bm25" else [])
+        if mode == "vector":
+            order = ranking(cosine)[:k]
+            return [Hit(self.chunks[i], cosine[i]) for i in order]
+        if self._bm25 is None:
+            self._bm25 = Bm25([c.text for c in self.chunks])
+        words = self._bm25.scores(query_text)
+        if mode == "bm25":
+            return [Hit(self.chunks[i], words[i]) for i in ranking(words, keep_zero=False)[:k]]
+        if mode == "rrf":
+            # Kept for comparison. On the retrieval eval it did worse than vector search alone:
+            # a weak word match counts as much as a strong one once only positions are compared.
+            fused = reciprocal_rank_fusion([ranking(cosine), ranking(words, keep_zero=False)])
+            return [Hit(self.chunks[i], score) for i, score in fused[:k]]
+        # hybrid: the meaning score decides, and the best word match adds at most RAG_HYBRID_ALPHA.
+        # That is enough to lift an exact code ("WH-12.3") over a look-alike page, and too little
+        # for a few shared common words to push the right page down.
+        top = max(words) or 1.0
+        blended = [c + config.RAG_HYBRID_ALPHA * w / top for c, w in zip(cosine, words)]
+        return [Hit(self.chunks[i], blended[i]) for i in ranking(blended)[:k]]
 
 
 class DocumentStore:
@@ -311,5 +343,5 @@ async def index_pdf(store: DocumentStore, embedder: Embedder, name: str, pdf_byt
 
 
 async def ask(document: Document, embedder: Embedder, answerer: Answerer, question: str, k: int) -> tuple[Answer, list[Hit]]:
-    hits = document.search(await embedder.embed_query(question), k)
+    hits = document.search(await embedder.embed_query(question), k, query_text=question)
     return await answerer.answer(question, hits), hits
