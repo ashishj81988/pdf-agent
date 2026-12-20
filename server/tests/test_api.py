@@ -13,7 +13,7 @@ os.environ["GOOGLE_API_KEY"] = ""
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app import config, main  # noqa: E402
+from app import config, deps, main  # noqa: E402
 from app.llm import Reply, ToolCall  # noqa: E402
 
 config.SERVER_TOKEN = "test-token"
@@ -146,7 +146,7 @@ class ApiTest(unittest.TestCase):
     def test_no_api_key_is_a_clear_503(self):
         sid = self.start()
         config.API_KEY = ""
-        main._llm = None
+        deps._llm = None
         r = self.client.post(f"/v1/sessions/{sid}/messages", json={"text": "x"}, headers=AUTH)
         self.assertEqual(r.status_code, 503)
 

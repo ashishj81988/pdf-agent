@@ -200,6 +200,13 @@ class LanguageTest(unittest.TestCase):
             "salary har mahine kab aati hai?": "Hinglish",
             "full and final settlement kitne din me milta hai?": "Hinglish",
             "notice period kitna hai": "Hinglish",
+            "page 2 se 4 nikalo": "Hinglish",
+            "compress karo": "Hinglish",
+            "merge kar do dono": "Hinglish",
+            "pdf ko imge me bdlo": "Hinglish",
+            "add watermark DRAFT": "English",
+            "lock this pdf": "English",
+            "Please do it for pages 2 to 4": "English",
             "सालाना लर्निंग बजट कितना है?": "Devanagari",
             "PDF में notice period कितना है?": "Devanagari",
         }

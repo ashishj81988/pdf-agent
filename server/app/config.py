@@ -43,3 +43,8 @@ RAG_MAX_BYTES = 20 * 1024 * 1024
 RAG_MAX_PAGES = 300
 RAG_MAX_DOCUMENTS = 50
 RAG_DOCUMENT_TTL_SECONDS = 60 * 60
+
+# Standalone chat: the server runs the PDF tools itself on uploaded files (chat.py, pdf_tools.py)
+CHAT_DIR = ROOT / "chat_files"   # git-ignored; one folder per chat, deleted when the chat expires
+CHAT_MAX_FILES = 12
+CHAT_MAX_CHATS = 50

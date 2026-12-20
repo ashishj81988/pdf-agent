@@ -16,7 +16,7 @@ failures written down.
 
 | Folder | What it is | Language |
 |---|---|---|
-| [`server/`](server) | FastAPI server: the agent's brain, and question answering over a PDF (RAG) | Python |
+| [`server/`](server) | FastAPI server: the agent, its PDF tools, question answering over a PDF (RAG), and a web page to try it | Python |
 | [`evals/`](evals) | 62 agent test cases and 32 RAG questions, runners, and every run's results | Python |
 | [`agent_py/`](agent_py) | The same agent on Google ADK, with the PDF tools in Python | Python |
 | [`android/`](android) | The agent code from the Android app: tools, loop, model clients, chat screen | Kotlin |
@@ -46,6 +46,19 @@ Design choices that mattered:
 - A step limit (8 tool calls per command) stops a confused model from looping.
 - One source of truth: the tool list and prompt are written once in Kotlin and
   exported to the server, the Python agent and the evals by `evals/export_spec.py`.
+
+## Try it without a phone
+
+The server can also run the tools itself. Start it, open http://localhost:8000, upload
+a PDF and type. Question answering is one more tool (`ask_pdf`), so the same agent
+extracts pages 3 to 7 and tells you what page 3 says, with the page number.
+
+```
+you:    handbook ke page 3 se 5 nikalo aur policy ke saath jodo
+agent:  split_pdf {file: input, ranges: [3-5]}   -> out_1
+        merge_pdfs {files: [out_1, pdf_1]}       -> out_2
+        "Ho gaya."
+```
 
 ## Question answering over a PDF (RAG)
 
@@ -103,7 +116,7 @@ the model's decisions with fake tools, not whether a PDF was split correctly.
 cd server
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python3 -m unittest discover -s tests -v        # 32 tests, no API key needed
+python3 -m unittest discover -s tests -v        # 53 tests, no API key needed
 python ../evals/run_rag_eval.py --selfcheck     # checks the eval's judge, no API key needed
 ```
 
@@ -111,7 +124,7 @@ With a Gemini API key (free tier works; it is slow at 5 requests a minute):
 
 ```
 cp .env.example .env       # set GOOGLE_API_KEY and AGENT_SERVER_TOKEN
-uvicorn app.main:app --port 8000        # API docs at http://localhost:8000/docs
+uvicorn app.main:app --port 8000        # web page at http://localhost:8000, API docs at /docs
 python ../evals/run_rag_eval.py         # 32 questions
 ```
 
@@ -125,6 +138,8 @@ merge, compress and so on), which is not part of this repo.
 
 ## Not done yet
 
+- The standalone chat and its web page pass their tests (fake model, real PDF tools) but
+  have no eval of their own yet: the 62-command eval scores the model's decisions with fake tools.
 - Deployment: the server runs on a laptop with one shared token and in-memory state.
   A public deployment needs https, per-user auth (Firebase App Check), a database
   for sessions and a vector database for documents.

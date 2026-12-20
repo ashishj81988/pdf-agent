@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Agent</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --soft: #8882; --accent: #2563eb; --bad: #c2410c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 140px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .muted { opacity: .7; font-size: 13px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  input[type=text], input[type=password] { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+  button, .filebtn { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: inherit; font: inherit; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  #files { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+  .file { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+  .file code { opacity: .7; }
+  .file.result { border-color: var(--accent); }
+  .file.opened { box-shadow: 0 0 0 2px var(--accent); }
+  .msg { margin: 12px 0; padding: 10px 12px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .user { background: var(--soft); margin-left: 15%; }
+  .agent { border: 1px solid var(--line); margin-right: 8%; }
+  .error { border: 1px solid var(--bad); color: var(--bad); }
+  .steps { margin: 6px 0 0; padding: 0; list-style: none; font-size: 13px; }
+  .steps li { padding: 4px 0; border-top: 1px dashed var(--line); }
+  .steps .bad { color: var(--bad); }
+  .steps code { font-size: 12px; }
+  footer { position: fixed; left: 0; right: 0; bottom: 0; background: Canvas; border-top: 1px solid var(--line); }
+  footer .inner { max-width: 860px; margin: 0 auto; padding: 10px 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  #text { flex: 1 1 300px; }
+  #password { width: 170px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PDF Agent</h1>
+  <div class="muted">Upload a PDF, then give a command or ask a question. English, Hindi or Hinglish.
+    Try: <i>page 2 se 4 nikalo</i> · <i>add watermark DRAFT</i> · <i>What is the notice period for a manager?</i></div>
+
+  <div class="bar">
+    <input id="token" type="password" placeholder="Server token (AGENT_SERVER_TOKEN)" size="34" autocomplete="off">
+    <button id="connect" class="primary">Start chat</button>
+    <label class="filebtn">Upload PDF<input id="upload" type="file" accept="application/pdf" hidden disabled></label>
+    <span id="status" class="muted"></span>
+  </div>
+
+  <div id="files"></div>
+  <div id="log"></div>
+</main>
+
+<footer><div class="inner">
+  <input id="text" type="text" placeholder="Command or question" disabled>
+  <input id="password" type="password" placeholder="PDF password (lock/unlock)" autocomplete="off" disabled>
+  <button id="send" class="primary" disabled>Send</button>
+</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let token = "", chatId = "", knownFiles = [];
+
+async function api(path, options = {}) {
+  const response = await fetch(path, { ...options, headers: { Authorization: "Bearer " + token, ...(options.headers || {}) } });
+  if (!response.ok) {
+    let detail = response.statusText;
+    try { detail = (await response.json()).detail || detail; } catch (e) {}
+    throw new Error(response.status + ": " + detail);
+  }
+  return response;
+}
+
+function add(kind, text) {
+  const div = document.createElement("div");
+  div.className = "msg " + kind;
+  div.textContent = text;          // always as text, never as HTML: replies and file names are untrusted
+  $("log").append(div);
+  div.scrollIntoView({ block: "end" });
+  return div;
+}
+
+function showFiles(files, opened = []) {
+  $("files").replaceChildren(...files.map(f => {
+    const box = document.createElement("div");
+    box.className = "file " + f.kind + (opened.includes(f.id) ? " opened" : "");
+    const id = document.createElement("code"); id.textContent = f.id;
+    const name = document.createElement("span"); name.textContent = f.name + " · " + f.size_kb + " KB";
+    const open = document.createElement("button"); open.textContent = "Open";
+    open.onclick = () => openFile(f.id);
+    box.append(id, name, open);
+    return box;
+  }));
+}
+
+async function openFile(id) {
+  try {
+    const blob = await (await api(`/v1/chats/${chatId}/files/${id}`)).blob();
+    window.open(URL.createObjectURL(blob), "_blank");
+  } catch (e) { add("error", e.message); }
+}
+
+$("connect").onclick = async () => {
+  token = $("token").value.trim();
+  try {
+    const chat = await (await api("/v1/chats", { method: "POST" })).json();
+    chatId = chat.chat_id;
+    $("status").textContent = chat.model + " · " + chat.tools.length + " tools";
+    for (const id of ["upload", "text", "password", "send"]) $(id).disabled = false;
+    knownFiles = []; $("log").replaceChildren(); showFiles([]);
+    add("agent", "Chat started. Upload a PDF to begin.");
+  } catch (e) { add("error", e.message); }
+};
+
+$("upload").onchange = async event => {
+  for (const file of event.target.files) {
+    try {
+      const info = await (await api(`/v1/chats/${chatId}/files?name=${encodeURIComponent(file.name)}`,
+                { method: "POST", headers: { "Content-Type": "application/pdf" }, body: file })).json();
+      knownFiles.push(info);
+      add("agent", "Uploaded " + info.name + " as " + info.id);
+    } catch (e) { add("error", file.name + ": " + e.message); }
+  }
+  event.target.value = "";
+  showFiles(knownFiles);
+};
+
+async function send() {
+  const text = $("text").value.trim();
+  if (!text || !chatId) return;
+  $("text").value = ""; $("send").disabled = true;
+  add("user", text);
+  const waiting = add("agent", "…");
+  try {
+    const body = { text };
+    if ($("password").value) body.password = $("password").value;
+    const r = await (await api(`/v1/chats/${chatId}/messages`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
+    waiting.textContent = r.reply;
+    if (r.steps.length) {
+      const list = document.createElement("ul"); list.className = "steps";
+      for (const s of r.steps) {
+        const li = document.createElement("li"); if (!s.ok) li.className = "bad";
+        const name = document.createElement("code"); name.textContent = s.tool + " " + JSON.stringify(s.args);
+        li.append(s.ok ? "✓ " : "✗ ", name, " → " + s.detail);
+        list.append(li);
+      }
+      waiting.append(list);
+    }
+    knownFiles = r.files; showFiles(r.files, r.opened);
+    for (const id of r.opened) openFile(id);
+  } catch (e) { waiting.className = "msg error"; waiting.textContent = e.message; }
+  $("password").value = "";
+  $("send").disabled = false; $("text").focus();
+}
+$("send").onclick = send;
+$("text").onkeydown = e => { if (e.key === "Enter") send(); };
+</script>
+</body>
+</html>

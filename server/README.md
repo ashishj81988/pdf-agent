@@ -28,6 +28,11 @@ tool calls and their short results travel.
 | `POST /v1/documents?name=x.pdf` | the PDF bytes | `{document_id, pages, chunks, pages_without_text}` |
 | `POST /v1/documents/{id}/questions` | `{question, top_k?}` | `{answer, found, pages, sources}` |
 | `DELETE /v1/documents/{id}` | | `{deleted}` |
+| `POST /v1/chats` | | `{chat_id, model, tools}` |
+| `POST /v1/chats/{id}/files?name=x.pdf` | the PDF bytes | `{id, name, size_kb, kind}` |
+| `POST /v1/chats/{id}/messages` | `{text, password?}` | `{reply, steps, files, opened}` |
+| `GET /v1/chats/{id}/files/{file_id}` | | the PDF |
+| `DELETE /v1/chats/{id}` | | `{deleted}` |
 
 All but `/health` need `Authorization: Bearer <AGENT_SERVER_TOKEN>`.
 Interactive docs: http://localhost:8000/docs while the server runs.
@@ -39,7 +44,7 @@ cd server
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env          # set GOOGLE_API_KEY and AGENT_SERVER_TOKEN
-python3 -m unittest discover -s tests -v      # 30 tests, no key needed
+python3 -m unittest discover -s tests -v      # 53 tests, no key needed
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
@@ -53,6 +58,31 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
    tools still run in `PdfToolExecutor`.
 
 Without adb: use `http://<computer's Wi-Fi IP>:8000` with both on the same network.
+
+## Try it in a browser (standalone chat)
+
+Start the server and open http://localhost:8000. Paste the `AGENT_SERVER_TOKEN` from
+`.env`, upload a PDF (two made-up ones are in `samples/`), and type a command or a question:
+
+```
+page 2 se 4 nikalo                      -> a new 3-page PDF you can open
+add watermark DRAFT                     -> every page stamped
+What is the notice period for a manager?   -> the answer, with its page number
+handbook ke page 3 se 5 nikalo aur policy ke saath jodo   -> two tools, one command
+```
+
+Here the server runs the tools itself (`app/pdf_tools.py`, pypdf) in a loop until the
+model answers with text, and question answering is one more tool, `ask_pdf`. One agent
+both acts on a PDF and answers from it.
+
+- Uploaded PDFs live in `chat_files/<chat id>/` (git-ignored) and are deleted with the
+  chat, after 30 idle minutes at the latest.
+- The file on disk is named by its id (`input.pdf`, `out_1.pdf`), never by the uploaded
+  name, and the model only ever handles ids.
+- The password for lock/unlock is typed into its own box. It goes to the tool directly:
+  not into the conversation, not to the model, not into the trace.
+- `pdf_to_images` is not offered here: it needs a page renderer this server does not bundle.
+- The trace records tool names, token counts and timings. No command, answer or file name.
 
 ## Questions about a PDF (RAG)
 
@@ -86,10 +116,13 @@ Measure it: `python ../evals/run_rag_eval.py` (30 questions; see `evals/README.m
 
 ## What to look at
 
-- `app/main.py`: the three endpoints and the per-request trace
+- `app/main.py`: the phone flow's three endpoints and the RAG endpoints
 - `app/llm.py`: the only file that knows about Gemini
 - `app/sessions.py`: conversations in memory
 - `app/rag.py`: chunking, embeddings, search and the grounded answer
+- `app/chat.py`: the standalone chat and its agent loop
+- `app/pdf_tools.py`: the PDF tools on the server, and `ask_pdf`
+- `app/web/index.html`: the one-file web page
 - `traces/<date>.jsonl`: one line per model call (tokens, milliseconds, tool calls)
 - `ServerAgentLlm.kt` in the app: the client, 100 lines
 

@@ -232,7 +232,11 @@ _DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 # Common Hindi words in Latin letters. None is an English word, so one of them marks a question as Hinglish.
 _HINGLISH = re.compile(
     r"\b(hai|hain|kya|kitna|kitne|kitni|kab|kaise|kaun|kahan|kyun|kyon|ka|ki|ke|ko|mein|nahi|hota|hoti|"
-    r"milta|milti|karna|padta|batao|chahiye|aati|aata|jata|jati)\b", re.I)
+    r"milta|milti|karna|padta|batao|chahiye|aati|aata|jata|jati|"
+    # words of commands rather than questions: "page 2 se 4 nikalo", "compress karo", "dono jodo"
+    r"se|nikalo|nikal|nikaal|karo|kar|kardo|krdo|kro|phir|fir|lagao|laga|pehle|pahle|dono|isko|usko|isme|"
+    r"aur|saath|sath|jodo|jod|hatao|hata|kholo|khol|dhundho|dhoondo|dhundo|wala|wali|mujhe|sabhi|sirf|"
+    r"banao|bana|bnao|badlo|bdlo|dikhao|dikha|chota|chhota|lga|lgao|kr|krna)\b", re.I)
 
 
 def answer_language(question: str) -> str:

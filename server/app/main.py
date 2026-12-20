@@ -15,71 +15,28 @@ Question answering over a PDF (RAG, see rag.py). Here the PDF does travel to the
     POST   /v1/documents/{id}/questions   a question -> answer with page numbers
     DELETE /v1/documents/{id}             forget the document
 
+Standalone chat, where the server runs the tools itself (chat.py), and its web page at /.
+
 Run it from the server/ folder:
 
     uvicorn app.main:app --host 0.0.0.0 --port 8000
 """
-import json
-import logging
-import secrets
 import time
 from datetime import datetime, timezone
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from . import config, rag
-from .llm import Conversation, GeminiLlm, Llm, Reply
+from .deps import get_answerer, get_embedder, get_llm, require_token, write_trace
+from .llm import Conversation, Llm, Reply
 from .sessions import Session, SessionStore
+from .spec import load_spec
 
-log = logging.getLogger("pdf_agent")
-app = FastAPI(title="PDF Agent server", version="0.1.0")
+app = FastAPI(title="PDF Agent server", version="0.2.0")
 store = SessionStore()
 documents = rag.DocumentStore()
-_llm: Llm | None = None
-_embedder: rag.Embedder | None = None
-_answerer: rag.Answerer | None = None
-
-
-def get_llm() -> Llm:
-    """Created on first use, so the server starts (and /health answers) even without a key."""
-    global _llm
-    if _llm is None:
-        if not config.API_KEY:
-            raise HTTPException(503, "The server has no GOOGLE_API_KEY configured.")
-        _llm = GeminiLlm(config.API_KEY, config.MODEL)
-    return _llm
-
-
-def get_embedder() -> rag.Embedder:
-    global _embedder
-    if _embedder is None:
-        if not config.API_KEY:
-            raise HTTPException(503, "The server has no GOOGLE_API_KEY configured.")
-        _embedder = rag.GeminiEmbedder(config.API_KEY, config.EMBED_MODEL, config.EMBED_DIMENSIONS)
-    return _embedder
-
-
-def get_answerer() -> rag.Answerer:
-    global _answerer
-    if _answerer is None:
-        if not config.API_KEY:
-            raise HTTPException(503, "The server has no GOOGLE_API_KEY configured.")
-        _answerer = rag.GeminiAnswerer(config.API_KEY, config.MODEL)
-    return _answerer
-
-
-def require_token(authorization: str = Header(default="")):
-    """A shared secret keeps strangers from spending the API key.
-
-    This is enough for development on your own network. A public deployment
-    should verify a Firebase App Check or Auth token here instead: a secret
-    shipped inside an app can be extracted from the APK.
-    """
-    if not config.SERVER_TOKEN:
-        raise HTTPException(503, "The server has no AGENT_SERVER_TOKEN configured.")
-    if not secrets.compare_digest(authorization, f"Bearer {config.SERVER_TOKEN}"):
-        raise HTTPException(401, "Missing or wrong bearer token.")
 
 
 # ------------------------------------------------------------------------- schemas
@@ -147,12 +104,6 @@ class AnswerResponse(BaseModel):
 
 # ------------------------------------------------------------------------- helpers
 
-def load_spec() -> tuple[str, list[dict]]:
-    """Read on every new session, so an edited prompt takes effect without an app release."""
-    return (config.SYSTEM_PROMPT_FILE.read_text(encoding="utf-8"),
-            json.loads(config.TOOLS_FILE.read_text(encoding="utf-8")))
-
-
 def session_or_404(session_id: str) -> Session:
     session = store.get(session_id)
     if session is None:
@@ -172,17 +123,6 @@ def trace(session: Session, step: str, started: float, reply: Reply | None = Non
                       tool_calls=[{"name": c.name, "args": c.args} for c in reply.tool_calls],
                       reply=reply.text)
     write_trace(record)
-
-
-def write_trace(record: dict):
-    line = json.dumps(record, ensure_ascii=False)
-    log.info(line)
-    try:
-        config.TRACE_DIR.mkdir(exist_ok=True)
-        with open(config.TRACE_DIR / f"{datetime.now():%Y-%m-%d}.jsonl", "a", encoding="utf-8") as f:
-            f.write(line + "\n")
-    except OSError:
-        pass  # tracing must never break a request
 
 
 async def advance(session: Session, llm: Llm, step: str) -> TurnResponse:
@@ -324,3 +264,16 @@ def delete_document(document_id: str):
     if not documents.remove(document_id):
         raise HTTPException(404, "Unknown or expired document.")
     return {"deleted": True}
+
+
+# ------------------------------------------------- standalone chat and its web page
+
+from . import chat  # noqa: E402  (after `app` exists)
+
+app.include_router(chat.router)
+
+
+@app.get("/", include_in_schema=False)
+def web_page():
+    """A one-file page for trying the chat. It asks for the server token; nothing is built in."""
+    return FileResponse(config.ROOT / "app" / "web" / "index.html", media_type="text/html")
