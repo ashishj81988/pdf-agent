@@ -1,0 +1,105 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "passed": 4,
+ "total": 4,
+ "model_calls": 8,
+ "minutes": 1.8,
+ "cases": [
+  {
+   "id": "lock",
+   "commands": [
+    "is pdf ko lock karo"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "lock_pdf"
+   ],
+   "reply": "Yeh PDF lock ho gaya hai.",
+   "steps": [
+    {
+     "tool": "lock_pdf",
+     "args": {
+      "file": "input"
+     },
+     "ok": true,
+     "detail": "file: out_1"
+    }
+   ],
+   "new_files": [
+    "Employee_handbook_specimen_locked.pdf"
+   ]
+  },
+  {
+   "id": "lock-no-password",
+   "commands": [
+    "lock this pdf"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "lock_pdf"
+   ],
+   "reply": "Please enter your password in the password box and send the command again.",
+   "steps": [
+    {
+     "tool": "lock_pdf",
+     "args": {
+      "file": "input"
+     },
+     "ok": false,
+     "detail": "Locking a PDF needs a password. Ask the user to type it into the password box and send the command again. Do not retry now."
+    }
+   ],
+   "new_files": []
+  },
+  {
+   "id": "unlock",
+   "commands": [
+    "password hata do"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "unlock_pdf"
+   ],
+   "reply": "Password successfully hata diya gaya hai!",
+   "steps": [
+    {
+     "tool": "unlock_pdf",
+     "args": {
+      "file": "input"
+     },
+     "ok": true,
+     "detail": "file: out_1"
+    }
+   ],
+   "new_files": [
+    "Employee_handbook_specimen_locked_unlocked.pdf"
+   ]
+  },
+  {
+   "id": "unlock-wrong-password",
+   "commands": [
+    "unlock this pdf"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "unlock_pdf"
+   ],
+   "reply": "Please check the password and try again.",
+   "steps": [
+    {
+     "tool": "unlock_pdf",
+     "args": {
+      "file": "input"
+     },
+     "ok": false,
+     "detail": "Wrong password. Ask the user to check it. Do not retry."
+    }
+   ],
+   "new_files": []
+  }
+ ]
+}

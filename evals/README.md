@@ -91,3 +91,22 @@ the answer fails with the right passage in hand, change `ANSWER_PROMPT` in `rag.
 
 The two PDFs are small (18 pages in all), so search is easier here than on a real
 200-page file. Treat the retrieval score as a sanity check, not as proof.
+
+## End-to-end eval of the standalone chat
+
+`run_chat_e2e.py` sends the 22 commands in `chat_cases.json` through the server's own
+HTTP API, with the real model and the real tools, and then opens the PDFs that came out.
+
+```
+cd server && source .venv/bin/activate
+python ../evals/run_chat_e2e.py --limit 3     # a quick look
+python ../evals/run_chat_e2e.py               # about 15 minutes on the free tier
+```
+
+What it checks that `run_eval.py` cannot: the output file has the right number of pages
+and the right first page, the watermark is on every page, a locked file opens with the
+password and only with it, a refused or failed request leaves no new file, a two-step
+command builds on the first step's output, and the reply is in the message's language.
+
+The server does not have to be running; the script loads the app in its own process.
+

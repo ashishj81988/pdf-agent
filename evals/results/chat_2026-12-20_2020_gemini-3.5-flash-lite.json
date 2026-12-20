@@ -1,0 +1,328 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "passed": 21,
+ "total": 22,
+ "model_calls": 53,
+ "minutes": 82.6,
+ "cases": [
+  {
+   "id": "split-range",
+   "commands": [
+    "page 3 se 5 nikalo"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "split_pdf"
+   ],
+   "reply": "Aapke kehne par page 3 se 5 tak extract kar diye hain.",
+   "new_files": [
+    "Employee_handbook_specimen_pages_3-5.pdf"
+   ]
+  },
+  {
+   "id": "split-one-page",
+   "commands": [
+    "sirf page 7 chahiye"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "split_pdf"
+   ],
+   "reply": "Sir f page 7 extract kar diya hai.",
+   "new_files": [
+    "Employee_handbook_specimen_pages_7-7.pdf"
+   ]
+  },
+  {
+   "id": "split-last-two",
+   "commands": [
+    "last 2 pages nikalo"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "get_pdf_info",
+    "split_pdf"
+   ],
+   "reply": "Aapke PDF ke aakhri 2 pages nikaal diye gaye hain.",
+   "new_files": [
+    "Employee_handbook_specimen_pages_9-10.pdf"
+   ]
+  },
+  {
+   "id": "split-english",
+   "commands": [
+    "extract pages 2 to 4"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "split_pdf"
+   ],
+   "reply": "I have extracted pages 2 to 4 from your PDF.",
+   "new_files": [
+    "Health_policy_specimen_pages_2-4.pdf"
+   ]
+  },
+  {
+   "id": "split-two-ranges",
+   "commands": [
+    "page 1-2 aur page 9-10 ki do alag pdf banao"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "split_pdf"
+   ],
+   "reply": "Aapke kehne par page 1-2 aur page 9-10 ko alag alag PDFs mein split kar diya hai.",
+   "new_files": [
+    "Employee_handbook_specimen_pages_1-2.pdf",
+    "Employee_handbook_specimen_pages_9-10.pdf"
+   ]
+  },
+  {
+   "id": "merge-two",
+   "commands": [
+    "dono pdf ko jod do"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "merge_pdfs"
+   ],
+   "reply": "Dono PDF files ko successfully jod diya hai!",
+   "new_files": [
+    "Employee_handbook_specimen_merged.pdf"
+   ]
+  },
+  {
+   "id": "split-then-merge",
+   "commands": [
+    "handbook ke page 3 se 5 nikalo aur unhe policy wali pdf ke saath jodo"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "split_pdf",
+    "merge_pdfs"
+   ],
+   "reply": "Handbook ke page 3 se 5 nikal kar health policy wali PDF ke sath jod diye hain.",
+   "new_files": [
+    "Employee_handbook_specimen_pages_3-5.pdf",
+    "Employee_handbook_specimen_pages_3-5_merged.pdf"
+   ]
+  },
+  {
+   "id": "watermark",
+   "commands": [
+    "add watermark DRAFT"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "add_watermark"
+   ],
+   "reply": "I have added the \"DRAFT\" watermark to your PDF.",
+   "new_files": [
+    "Health_policy_specimen_watermarked.pdf"
+   ]
+  },
+  {
+   "id": "split-then-watermark",
+   "commands": [
+    "pehle 2 page nikalo phir un par CONFIDENTIAL watermark lagao"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "split_pdf",
+    "add_watermark"
+   ],
+   "reply": "Pehle 2 pages nikal kar un par CONFIDENTIAL watermark laga diya hai.",
+   "new_files": [
+    "Employee_handbook_specimen_pages_1-2.pdf",
+    "Employee_handbook_specimen_pages_1-2_watermarked.pdf"
+   ]
+  },
+  {
+   "id": "lock",
+   "commands": [
+    "is pdf ko lock karo"
+   ],
+   "passed": false,
+   "problems": [
+    "error: Stream has ended unexpectedly"
+   ],
+   "tools": [],
+   "reply": ""
+  },
+  {
+   "id": "lock-no-password",
+   "commands": [
+    "lock this pdf"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "lock_pdf"
+   ],
+   "reply": "Please type your password into the password box and send your command again.",
+   "new_files": []
+  },
+  {
+   "id": "unlock",
+   "commands": [
+    "password hata do"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "unlock_pdf"
+   ],
+   "reply": "Password hata diya hai, ab file unlocked hai.",
+   "new_files": [
+    "Employee_handbook_specimen_locked_unlocked.pdf"
+   ]
+  },
+  {
+   "id": "unlock-wrong-password",
+   "commands": [
+    "unlock this pdf"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "unlock_pdf"
+   ],
+   "reply": "I couldn't unlock the PDF because the password was incorrect. Please enter the correct password and try again.",
+   "new_files": []
+  },
+  {
+   "id": "compress",
+   "commands": [
+    "isko compress karo"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "compress_pdf"
+   ],
+   "reply": "Employee handbook specimen compress ho gaya hai. File ka size 9.3 KB se ghata kar 8.0 KB ho gaya hai.",
+   "new_files": [
+    "Employee_handbook_specimen_compressed.pdf"
+   ]
+  },
+  {
+   "id": "two-turns",
+   "commands": [
+    "page 1 se 4 nikalo",
+    "ab usko lock karo"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "split_pdf",
+    "lock_pdf"
+   ],
+   "reply": "Extracted PDF file ko password se lock kar diya hai.",
+   "new_files": [
+    "Employee_handbook_specimen_pages_1-4.pdf",
+    "Employee_handbook_specimen_pages_1-4_locked.pdf"
+   ]
+  },
+  {
+   "id": "ask-english",
+   "commands": [
+    "What is the notice period for a manager?"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "ask_pdf"
+   ],
+   "reply": "The notice period for a manager is 90 days, as stated on page 10.",
+   "new_files": []
+  },
+  {
+   "id": "ask-hinglish",
+   "commands": [
+    "is policy me saal ka premium kitna hai?"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "ask_pdf"
+   ],
+   "reply": "Is policy ka saal ka premium 18,400 rupees (taxes ke sath) hai, jo page 1 par diya gaya hai.",
+   "new_files": []
+  },
+  {
+   "id": "ask-second-file",
+   "commands": [
+    "policy wali pdf me ambulance ka kitna kharcha milta hai?"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "ask_pdf"
+   ],
+   "reply": "Health_policy_specimen.pdf ke page 3 ke mutabiq, ambulance ke liye har hospitalisation par Rs 3,000 tak ka kharcha milta hai.",
+   "new_files": []
+  },
+  {
+   "id": "ask-not-in-pdf",
+   "commands": [
+    "Who is the CEO of Nimbus Softworks?"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "ask_pdf"
+   ],
+   "reply": "The document does not mention who the CEO of Nimbus Softworks is.",
+   "new_files": []
+  },
+  {
+   "id": "find-word",
+   "commands": [
+    "kis page pe 'paternity leave' likha hai?"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "search_in_pdfs"
+   ],
+   "reply": "Employee_handbook_specimen.pdf mein 'paternity leave' page 4 par likha hai.",
+   "new_files": []
+  },
+  {
+   "id": "refuse-word-file",
+   "commands": [
+    "is pdf ko word file bana do"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [],
+   "reply": "Yeh feature abhi available nahi hai, isliye hum PDF ko Word file mein convert nahi kar sakte.",
+   "new_files": []
+  },
+  {
+   "id": "act-and-ask",
+   "commands": [
+    "page 3 nikalo aur batao earned leave kitni milti hai"
+   ],
+   "passed": true,
+   "problems": [],
+   "tools": [
+    "split_pdf",
+    "ask_pdf"
+   ],
+   "reply": "Page 3 extract kar diya hai. Iske mutabiq, har employee ko ek calendar year mein 18 days ki earned leave milti hai.",
+   "new_files": [
+    "Employee_handbook_specimen_pages_3-3.pdf"
+   ]
+  }
+ ]
+}

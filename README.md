@@ -96,6 +96,20 @@ over two made-up PDFs; 5 have no answer in the PDF)
 | 3 | 30/32 (94%) | passage label reduced to the page number: citations fixed, language regressed |
 | 4 | 32/32 (100%) | answer language decided in code |
 
+**Standalone chat, end to end: is the PDF that comes out correct?** (22 commands through the
+server's HTTP API, real tools; the eval opens each output file and checks pages, text,
+watermark and lock)
+
+| Run | Score | Note |
+|---|---|---|
+| 1 | 21/22 (95%) | one case ended in a PDF read error |
+| Re-run of the four lock/unlock cases | 4/4 | the failed case passed |
+
+The one failure is not explained. The first version of the eval did not record the
+agent's steps when a case raised an error, so the cause was lost; it does now. Locking
+the same file 400 times and reading it back found no unreadable file. Until it shows up
+again with its steps recorded, it stays an open item, not a fixed one.
+
 What the runs taught me:
 
 - **My first judge was too lenient.** It checked the script of the answer, not the
@@ -138,8 +152,8 @@ merge, compress and so on), which is not part of this repo.
 
 ## Not done yet
 
-- The standalone chat and its web page pass their tests (fake model, real PDF tools) but
-  have no eval of their own yet: the 62-command eval scores the model's decisions with fake tools.
+- One unexplained failure in the end-to-end eval (see Results). The free tier also made that
+  run take 83 minutes for 53 model calls: the service was often busy.
 - Deployment: the server runs on a laptop with one shared token and in-memory state.
   A public deployment needs https, per-user auth (Firebase App Check), a database
   for sessions and a vector database for documents.
