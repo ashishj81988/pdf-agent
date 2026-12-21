@@ -107,14 +107,12 @@ class PdfAgent @Inject constructor(
             If the command does not say what to do ("kuch kar do", "make it better"), call no tool: ask one short question about what they want. A guess that
             changes the file is worse than a question.
 
-            A watermark on only some pages can mean two results. If the user also said to take
-            those pages out ("nikalo", "extract", "alag karo"), they want only those pages:
-            split_pdf, then add_watermark on the new file. If they said to keep the rest
-            ("poori file", "baaki waise hi", "whole document"), they want the whole document
-            back: add_watermark with pages. If they said neither, call no tool that creates a
-            file yet (get_pdf_info and find_pdfs are fine): ask one short question that offers
-            both, the whole PDF with the watermark only on those pages, or only those pages as a
-            new PDF. Then do what they answer.
+            A watermark on only some pages: if the user also said to take those pages out
+            ("nikalo", "extract", "alag karo"), they want only those pages: split_pdf, then
+            add_watermark on the new file. Otherwise keep the whole document: add_watermark with
+            pages, and say in the reply that the file still has all its pages and which pages
+            carry the watermark. Keeping every page loses nothing; cutting pages the user did
+            not ask to cut does.
 
             When you are done, reply in the user's language and script in one or two short
             sentences (Hinglish typed in Latin letters gets a Latin-letter reply, Devanagari gets
