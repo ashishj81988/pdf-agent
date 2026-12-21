@@ -103,7 +103,7 @@
   },
   {
     "name": "add_watermark",
-    "description": "Stamp a text watermark on every page of a PDF. Returns the id of the watermarked file.",
+    "description": "Stamp a text watermark on a PDF: on every page, or only on the pages listed in 'pages'. The result is always the whole document with all its pages; with 'pages' the other pages are kept unchanged. To get only some pages as a watermarked file, use split_pdf first and watermark its result. Returns the id of the watermarked file.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -114,6 +114,29 @@
         "text": {
           "type": "string",
           "description": "Watermark text, e.g. CONFIDENTIAL."
+        },
+        "pages": {
+          "type": "array",
+          "description": "Pages to stamp, 1-based. Leave out to stamp every page.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "integer",
+                "description": "First page, 1-based.",
+                "minimum": 1
+              },
+              "to": {
+                "type": "integer",
+                "description": "Last page, inclusive. Same as 'from' for a single page.",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ]
+          }
         },
         "font_size": {
           "type": "number",
@@ -186,7 +209,7 @@
   },
   {
     "name": "find_pdfs",
-    "description": "Find PDF files on the phone's storage by file name. Returns up to 'limit' files, newest first, each with a workspace id (pdf_1, pdf_2, ...) that other tools accept. It only looks at file names: to check what is written inside the files, pass the returned ids to search_in_pdfs. Give several spellings and related words in 'query' because file names are messy (for insurance: \"insurance policy bima lic premium\"). Leave 'query' empty to list all PDFs when the user describes the content and not the name.",
+    "description": "Find PDF files on the phone's storage by file name. Returns up to 'limit' files in the order set by 'sort', each with its size and a workspace id (pdf_1, pdf_2, ...) that other tools accept. For the biggest or smallest PDF, use sort with limit 1. It only looks at file names: to check what is written inside the files, pass the returned ids to search_in_pdfs. Give several spellings and related words in 'query' because file names are messy (for insurance: \"insurance policy bima lic premium\"). Leave 'query' empty to list all PDFs when the user describes the content and not the name.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -197,6 +220,15 @@
         "limit": {
           "type": "integer",
           "description": "Maximum files to return, 1 to 50. Default 20."
+        },
+        "sort": {
+          "type": "string",
+          "description": "newest = most recently changed first (default); largest = biggest file first; smallest = smallest first.",
+          "enum": [
+            "newest",
+            "largest",
+            "smallest"
+          ]
         }
       },
       "required": []

@@ -11,5 +11,5 @@ import javax.inject.Singleton
 abstract class AgentModule {
     @Binds
     @Singleton
-    abstract fun bindAgentLlm(impl: RoutingAgentLlm): AgentLlm
+    abstract fun bindAgentLlm(impl: ServerAgentLlm): AgentLlm
 }

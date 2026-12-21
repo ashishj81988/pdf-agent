@@ -148,11 +148,8 @@ def get_pdf_info(ws, file):
     return {"file": file, "name": ws.names.get(file, ""), "pages": len(_reader(ws, file).pages)}
 
 
-def split_pdf(ws, file, ranges):
-    reader = _reader(ws, file)
-    total = len(reader.pages)
-    if not ranges:
-        raise ToolError("'ranges' needs at least one {from,to}.")
+def _page_ranges(ranges, total: int) -> list[tuple[int, int]]:
+    """Reads [{from,to}, ...] and checks every range against the document's length."""
     parsed = []
     for r in ranges:
         if not isinstance(r, dict) or "from" not in r:
@@ -161,6 +158,15 @@ def split_pdf(ws, file, ranges):
         if start < 1 or end > total or start > end:
             raise ToolError(f"Range {start}-{end} is not valid. The PDF has {total} pages (1 to {total}).")
         parsed.append((start, end))
+    return parsed
+
+
+def split_pdf(ws, file, ranges):
+    reader = _reader(ws, file)
+    total = len(reader.pages)
+    if not ranges:
+        raise ToolError("'ranges' needs at least one {from,to}.")
+    parsed = _page_ranges(ranges, total)
     ids = []
     for start, end in parsed:
         writer = PdfWriter()
@@ -197,13 +203,19 @@ def compress_pdf(ws, file, level="recommended"):
     return {"file": out, "original_bytes": original, "new_bytes": new}
 
 
-def add_watermark(ws, file, text, font_size=50, opacity=0.5, rotation=-45):
+def add_watermark(ws, file, text, pages=None, font_size=50, opacity=0.5, rotation=-45):
+    """'pages' limits where the stamp goes. The output is always the whole document."""
     from reportlab.pdfgen import canvas
 
     if not (text or "").strip():
         raise ToolError("'text' is required and cannot be empty.")
     writer = PdfWriter(clone_from=_reader(ws, file))
-    for page in writer.pages:
+    total = len(writer.pages)
+    wanted = sorted({n for start, end in _page_ranges(pages, total) for n in range(start, end + 1)}) if pages \
+        else list(range(1, total + 1))
+    for number, page in enumerate(writer.pages, start=1):
+        if number not in wanted:
+            continue
         width, height = float(page.mediabox.width), float(page.mediabox.height)
         buffer = io.BytesIO()
         c = canvas.Canvas(buffer, pagesize=(width, height))
@@ -215,7 +227,7 @@ def add_watermark(ws, file, text, font_size=50, opacity=0.5, rotation=-45):
         c.save()
         buffer.seek(0)
         page.merge_page(PdfReader(buffer).pages[0])
-    return {"file": ws.save_output(file, "watermarked", writer)}
+    return {"file": ws.save_output(file, "watermarked", writer), "pages_in_file": total, "pages_stamped": wanted}
 
 
 def lock_pdf(ws, file):
@@ -233,11 +245,20 @@ def unlock_pdf(ws, file):
     return {"file": ws.save_output(file, "unlocked", PdfWriter(clone_from=reader))}
 
 
-def find_pdfs(ws, query="", limit=20):
+def find_pdfs(ws, query="", limit=20, sort="newest"):
     words = [w for w in (query or "").lower().replace(",", " ").split() if len(w) >= 2]
     limit = max(1, min(50, int(limit or 20)))
+    sort = (sort or "newest").lower()
+    if sort not in ("newest", "largest", "smallest"):
+        raise ToolError("'sort' must be newest, largest or smallest.")
     matched = [i for i in ws.files if not words or any(w in ws.names[i].lower() for w in words)]
+    # Sorted before the limit is applied, so "the largest PDF" is the largest of all of them.
+    if sort == "newest":
+        matched.sort(key=lambda i: ws.files[i].stat().st_mtime, reverse=True)
+    else:
+        matched.sort(key=lambda i: ws.files[i].stat().st_size, reverse=(sort == "largest"))
     return {"pdfs_on_device": len(ws.files), "matched": len(matched), "returned": len(matched[:limit]),
+            "sorted_by": sort,
             "files": [{"file": i, "name": ws.names[i], "size_kb": max(1, ws.files[i].stat().st_size // 1024)}
                       for i in matched[:limit]]}
 

@@ -99,15 +99,7 @@ class PdfToolExecutor @Inject constructor(
             is Result.Error -> return ToolOutcome.Failure(count.message)
             Result.Loading -> return ToolOutcome.Failure("Could not read the PDF.")
         }
-        val ranges = raw.map { item ->
-            val obj = item as? JsonObject ?: throw BadArgs("Each range must be an object {from,to}.")
-            val from = obj.int("from") ?: throw BadArgs("A range is missing 'from'.")
-            val to = obj.int("to") ?: from
-            if (from < 1 || to > total || from > to) {
-                throw BadArgs("Range $from-$to is not valid. The PDF has $total pages (1 to $total).")
-            }
-            from..to
-        }
+        val ranges = pageRanges(raw, total)
         val base = f.name.substringBeforeLast('.').take(40).ifBlank { "document" }
         return fileSource.splitPdf(f.location, ranges, fileSource.getSplitOutputDirectory().absolutePath, base)
             .toOutcome { files ->
@@ -160,6 +152,17 @@ class PdfToolExecutor @Inject constructor(
         }
     }
 
+    /** Reads [{from,to}, ...] and checks every range against the document's length. */
+    private fun pageRanges(raw: JsonArray, total: Int): List<IntRange> = raw.map { item ->
+        val obj = item as? JsonObject ?: throw BadArgs("Each range must be an object {from,to}.")
+        val from = obj.int("from") ?: throw BadArgs("A range is missing 'from'.")
+        val to = obj.int("to") ?: from
+        if (from < 1 || to > total || from > to) {
+            throw BadArgs("Range $from-$to is not valid. The PDF has $total pages (1 to $total).")
+        }
+        from..to
+    }
+
     private suspend fun watermark(args: JsonObject, ws: AgentWorkspace): ToolOutcome {
         val f = file(args, ws)
         val text = args.str("text")?.trim().orEmpty()
@@ -170,9 +173,23 @@ class PdfToolExecutor @Inject constructor(
             opacity = (args.float("opacity") ?: defaults.opacity).coerceIn(0f, 1f),
             rotation = args.float("rotation") ?: defaults.rotation
         )
+        // 'pages' limits where the stamp goes. The output is still the whole document.
+        val wanted = (args["pages"] as? JsonArray)?.takeIf { it.isNotEmpty() }
+        val total = when (val count = fileSource.getPageCount(f.location)) {
+            is Result.Success -> count.data
+            is Result.Error -> return ToolOutcome.Failure(count.message)
+            Result.Loading -> return ToolOutcome.Failure("Could not read the PDF.")
+        }
+        val pages = wanted?.let { raw -> pageRanges(raw, total).flatMap { it.toList() }.toSortedSet() }
         val out = File(fileSource.getOutputDirectory(), fileSource.generateOutputFileName("watermarked"))
-        return fileSource.addWatermarkToPdf(f.location, params, out.absolutePath)
-            .toOutcome { buildJsonObject { put("file", ws.addOutput(it)) } }
+        return fileSource.addWatermarkToPdf(f.location, params, out.absolutePath, pages)
+            .toOutcome {
+                buildJsonObject {
+                    put("file", ws.addOutput(it))
+                    put("pages_in_file", total)
+                    put("pages_stamped", JsonArray((pages ?: (1..total).toSortedSet()).map { n -> JsonPrimitive(n) }))
+                }
+            }
     }
 
     private suspend fun lock(args: JsonObject, ws: AgentWorkspace, askPassword: PasswordProvider): ToolOutcome {
@@ -213,6 +230,8 @@ class PdfToolExecutor @Inject constructor(
         }
         val words = args.str("query").orEmpty().lowercase().split(Regex("[\\s,]+")).filter { it.length >= 2 }
         val limit = (args.int("limit") ?: 20).coerceIn(1, 50)
+        val sort = args.str("sort")?.lowercase() ?: "newest"
+        if (sort !in setOf("newest", "largest", "smallest")) throw BadArgs("'sort' must be newest, largest or smallest.")
         val root = Environment.getExternalStorageDirectory()
         val matched = ArrayList<File>()
         var total = 0
@@ -232,11 +251,18 @@ class PdfToolExecutor @Inject constructor(
                 }
             }
         }
-        matched.sortByDescending { it.lastModified() }
+        // Sorted before the limit is applied, so "the largest PDF" is the largest on the phone
+        // and not just the largest of the newest twenty.
+        when (sort) {
+            "largest" -> matched.sortByDescending { it.length() }
+            "smallest" -> matched.sortBy { it.length() }
+            else -> matched.sortByDescending { it.lastModified() }
+        }
         ToolOutcome.Success(buildJsonObject {
             put("pdfs_on_device", total)
             put("matched", matched.size)
             put("returned", minOf(matched.size, limit))
+            put("sorted_by", sort)
             put("files", JsonArray(matched.take(limit).map { file ->
                 buildJsonObject {
                     put("file", ws.addFound(file))

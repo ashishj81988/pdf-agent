@@ -188,6 +188,37 @@ class ChatTest(unittest.TestCase):
         self.assertEqual(len(marked.pages), 8)
         self.assertTrue(all("DRAFT" in page.extract_text() for page in marked.pages))
 
+    def test_watermark_on_some_pages_keeps_the_whole_document(self):
+        self.upload(POLICY, "policy.pdf")
+        self.use([(None, [("add_watermark", {"file": "input", "text": "DRAFT",
+                                             "pages": [{"from": 4, "to": 5}]})]), ("done", [])])
+        step = self.say("put DRAFT on pages 4 and 5, keep the rest").json()["steps"][0]
+        marked = self.pdf("out_1")
+        self.assertEqual(len(marked.pages), 8)  # nothing was cut out
+        self.assertEqual([n for n, page in enumerate(marked.pages, 1) if "DRAFT" in page.extract_text()], [4, 5])
+        self.assertIn("pages_stamped: [4, 5]", step["detail"])
+
+    def test_watermark_page_outside_the_document_is_an_error(self):
+        self.upload(POLICY, "policy.pdf")
+        self.use([(None, [("add_watermark", {"file": "input", "text": "DRAFT",
+                                             "pages": [{"from": 9, "to": 9}]})]), ("sorry", [])])
+        step = self.say("x").json()["steps"][0]
+        self.assertFalse(step["ok"])
+        self.assertIn("The PDF has 8 pages", step["detail"])
+
+    def test_find_pdfs_sorts_by_size_before_the_limit(self):
+        self.upload(POLICY, "policy.pdf")
+        self.upload(HANDBOOK, "handbook.pdf")
+        workspace = chat.chats.get(self.chat).workspace
+        sizes = {i: workspace.files[i].stat().st_size for i in workspace.files}
+        biggest, smallest = max(sizes, key=sizes.get), min(sizes, key=sizes.get)
+        largest = pdf_tools.find_pdfs(workspace, sort="largest", limit=1)
+        self.assertEqual([f["file"] for f in largest["files"]], [biggest])
+        self.assertEqual(largest["sorted_by"], "largest")
+        self.assertEqual(pdf_tools.find_pdfs(workspace, sort="smallest", limit=1)["files"][0]["file"], smallest)
+        with self.assertRaises(pdf_tools.ToolError):
+            pdf_tools.find_pdfs(workspace, sort="oldest")
+
     def test_unknown_file_id_and_bad_arguments_are_errors_not_crashes(self):
         self.upload()
         self.use([(None, [("get_pdf_info", {"file": "out_9"}), ("split_pdf", {"file": "input"}),

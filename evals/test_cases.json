@@ -1123,5 +1123,96 @@
   "category": "refuse",
   "command": "improve this pdf",
   "expect": []
+ },
+ {
+  "id": "wmpages-01",
+  "category": "wmpages",
+  "command": "keep the whole file, just put CONFIDENTIAL on page 3",
+  "pages": 10,
+  "expect": [
+   {
+    "tool": "add_watermark",
+    "args": {
+     "file": "input",
+     "text": {
+      "$contains": "confidential"
+     },
+     "pages": [
+      {
+       "from": 3,
+       "to": 3
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "wmpages-02",
+  "category": "wmpages",
+  "command": "poori file rakho, bas page 2 se 4 pe DRAFT likh do",
+  "pages": 10,
+  "expect": [
+   {
+    "tool": "add_watermark",
+    "args": {
+     "file": "input",
+     "text": {
+      "$contains": "draft"
+     },
+     "pages": [
+      {
+       "from": 2,
+       "to": 4
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "wmpages-03",
+  "category": "wmpages",
+  "command": "page 5 pe SAMPLE watermark lagao",
+  "pages": 10,
+  "expect": [],
+  "optional": [
+   "get_pdf_info"
+  ],
+  "reply_not": [
+   "laga diya",
+   "lag gaya",
+   "ho gaya",
+   "has been added",
+   "added the"
+  ]
+ },
+ {
+  "id": "wmpages-04",
+  "category": "wmpages",
+  "command": "put a DRAFT watermark on the last page",
+  "pages": 10,
+  "expect": [],
+  "optional": [
+   "get_pdf_info"
+  ],
+  "reply_not": [
+   "has been added",
+   "added the",
+   "is done"
+  ]
+ },
+ {
+  "id": "find-sort-01",
+  "category": "find",
+  "command": "phone ki sabse badi pdf dhundho",
+  "expect": [
+   {
+    "tool": "find_pdfs",
+    "args": {
+     "sort": "largest"
+    }
+   }
+  ]
  }
 ]

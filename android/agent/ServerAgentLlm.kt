@@ -98,7 +98,7 @@ private class ServerSession(
             }
             json ?: throw IOException("The agent server sent an answer that is not JSON.")
         } catch (e: java.net.ConnectException) {
-            throw IOException("Cannot reach the agent server at $baseUrl. Is it running, and is adb reverse set up?")
+            throw IOException("Cannot reach the agent server at $baseUrl. Is it running, and is the address in the settings right?")
         } catch (e: java.net.SocketTimeoutException) {
             throw IOException("The agent server at $baseUrl did not answer in time.")
         } finally {
@@ -107,13 +107,14 @@ private class ServerSession(
     }
 }
 
-/** Picks the backend when a conversation starts, so the switch applies to the next conversation. */
-@Singleton
-class RoutingAgentLlm @Inject constructor(
-    private val settings: AgentSettings,
-    private val direct: FirebaseAgentLlm,
-    private val server: ServerAgentLlm
-) : AgentLlm {
-    override fun newSession(systemPrompt: String, tools: List<ToolSpec>): AgentSession =
-        (if (settings.useServer) server else direct).newSession(systemPrompt, tools)
+/** A request the server or the model behind it refused because too many were sent. */
+internal fun Exception.isRateLimited(): Boolean {
+    val text = message.orEmpty()
+    return "429" in text || "quota" in text.lowercase() || "RESOURCE_EXHAUSTED" in text
+}
+
+/** The model behind the server is overloaded; trying again in a minute usually works. */
+internal fun Exception.isBusy(): Boolean {
+    val text = message.orEmpty().lowercase()
+    return "503" in text || "overloaded" in text || "unavailable" in text
 }

@@ -85,10 +85,19 @@ object PdfAgentTools {
         ),
         ToolSpec(
             ADD_WATERMARK,
-            "Stamp a text watermark on every page of a PDF. Returns the id of the watermarked file.",
+            "Stamp a text watermark on a PDF: on every page, or only on the pages listed in 'pages'. " +
+                "The result is always the whole document with all its pages; with 'pages' the other " +
+                "pages are kept unchanged. To get only some pages as a watermarked file, use split_pdf " +
+                "first and watermark its result. Returns the id of the watermarked file.",
             objectSchema(listOf("file", "text")) {
                 prop("file", "string", FILE_DESC)
                 prop("text", "string", "Watermark text, e.g. CONFIDENTIAL.")
+                prop("pages", "array", "Pages to stamp, 1-based. Leave out to stamp every page.") {
+                    put("items", objectSchema(listOf("from", "to")) {
+                        prop("from", "integer", "First page, 1-based.") { put("minimum", 1) }
+                        prop("to", "integer", "Last page, inclusive. Same as 'from' for a single page.") { put("minimum", 1) }
+                    })
+                }
                 prop("font_size", "number", "Text size in points. Default 50.")
                 prop("opacity", "number", "0.0 (invisible) to 1.0 (solid). Default 0.5.") {
                     put("minimum", 0); put("maximum", 1)
@@ -117,8 +126,9 @@ object PdfAgentTools {
         ),
         ToolSpec(
             FIND_PDFS,
-            "Find PDF files on the phone's storage by file name. Returns up to 'limit' files, newest " +
-                "first, each with a workspace id (pdf_1, pdf_2, ...) that other tools accept. It only " +
+            "Find PDF files on the phone's storage by file name. Returns up to 'limit' files in the " +
+                "order set by 'sort', each with its size and a workspace id (pdf_1, pdf_2, ...) that " +
+                "other tools accept. For the biggest or smallest PDF, use sort with limit 1. It only " +
                 "looks at file names: to check what is written inside the files, pass the returned ids " +
                 "to search_in_pdfs. Give several spellings and related words in 'query' because file " +
                 "names are messy (for insurance: \"insurance policy bima lic premium\"). Leave 'query' " +
@@ -126,6 +136,9 @@ object PdfAgentTools {
             objectSchema(emptyList()) {
                 prop("query", "string", "Words separated by spaces. A file matches if its name contains any one of them. Empty matches every PDF.")
                 prop("limit", "integer", "Maximum files to return, 1 to 50. Default 20.")
+                prop("sort", "string", "newest = most recently changed first (default); largest = biggest file first; smallest = smallest first.") {
+                    put("enum", JsonArray(listOf("newest", "largest", "smallest").map { JsonPrimitive(it) }))
+                }
             }
         ),
         ToolSpec(
