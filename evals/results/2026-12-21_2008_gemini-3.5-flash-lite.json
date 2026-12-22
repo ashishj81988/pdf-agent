@@ -1,0 +1,250 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "started": "2026-12-21_2008",
+  "requests": 27,
+  "minutes": 6.0,
+  "summary": {
+    "passed": 7,
+    "total": 8,
+    "percent": 88,
+    "by_category": {
+      "multi": [
+        7,
+        8
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "multi-01",
+      "category": "multi",
+      "command": "page 3 se 7 nikalo phir compress karo",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "split_pdf",
+          "args": {
+            "file": "input",
+            "ranges": [
+              {
+                "to": 7,
+                "from": 3
+              }
+            ]
+          }
+        },
+        {
+          "tool": "compress_pdf",
+          "args": {
+            "level": "recommended",
+            "file": "out_1"
+          }
+        }
+      ],
+      "reply": "Report.pdf ke page 3 se 7 extract karke compress kar diya hai. File ka size 2.4 MB se ghatkar 900 KB ho gaya hai.",
+      "seconds": 46.0
+    },
+    {
+      "id": "multi-02",
+      "category": "multi",
+      "command": "pehle 2 page nikalo aur un par SAMPLE watermark lagao",
+      "passed": false,
+      "reason": "tools: expected ['split_pdf', 'add_watermark'], got ['split_pdf', 'add_watermark', 'open_pdf']",
+      "calls": [
+        {
+          "tool": "split_pdf",
+          "args": {
+            "file": "input",
+            "ranges": [
+              {
+                "to": 2,
+                "from": 1
+              }
+            ]
+          }
+        },
+        {
+          "tool": "add_watermark",
+          "args": {
+            "file": "out_1",
+            "text": "SAMPLE"
+          }
+        },
+        {
+          "tool": "open_pdf",
+          "args": {
+            "file": "out_2"
+          }
+        }
+      ],
+      "reply": "Report ke pehle 2 page nikal kar un par SAMPLE watermark laga diya hai.",
+      "seconds": 37.4
+    },
+    {
+      "id": "multi-03",
+      "category": "multi",
+      "command": "compress karke password laga do",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "compress_pdf",
+          "args": {
+            "file": "input",
+            "level": "recommended"
+          }
+        },
+        {
+          "tool": "lock_pdf",
+          "args": {
+            "file": "out_1"
+          }
+        }
+      ],
+      "reply": "PDF compress ho gaya hai (size 2.4 MB se ghat kar 900 KB ho gaya hai) aur uspe password bhi lag gaya hai.",
+      "seconds": 36.0
+    },
+    {
+      "id": "multi-04",
+      "category": "multi",
+      "command": "watermark DRAFT lagao phir compress karo",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "add_watermark",
+          "args": {
+            "text": "DRAFT",
+            "file": "input"
+          }
+        },
+        {
+          "tool": "compress_pdf",
+          "args": {
+            "file": "out_1",
+            "level": "recommended"
+          }
+        }
+      ],
+      "reply": "Report par DRAFT watermark lagane ke baad file ko compress kar diya hai. Size 2.4 MB se ghat kar 900 KB ho gaya hai.",
+      "seconds": 36.1
+    },
+    {
+      "id": "multi-05",
+      "category": "multi",
+      "command": "dono pdf jod kar compress kar do",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "merge_pdfs",
+          "args": {
+            "files": [
+              "input",
+              "input_2"
+            ]
+          }
+        },
+        {
+          "tool": "compress_pdf",
+          "args": {
+            "file": "out_1",
+            "level": "recommended"
+          }
+        }
+      ],
+      "reply": "Dono PDF ko jod kar compress kar diya hai. File ka size 2.4 MB se ghat kar 900 KB ho gaya hai.",
+      "seconds": 36.3
+    },
+    {
+      "id": "multi-06",
+      "category": "multi",
+      "command": "page 1 se 5 nikalo, watermark PAID lagao aur lock kar do",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "split_pdf",
+          "args": {
+            "ranges": [
+              {
+                "from": 1,
+                "to": 5
+              }
+            ],
+            "file": "input"
+          }
+        },
+        {
+          "tool": "add_watermark",
+          "args": {
+            "file": "out_1",
+            "text": "PAID"
+          }
+        },
+        {
+          "tool": "lock_pdf",
+          "args": {
+            "file": "out_2"
+          }
+        }
+      ],
+      "reply": "Page 1 se 5 extract karke, uspe \"PAID\" watermark laga diya hai aur file ko lock kar diya hai.",
+      "seconds": 78.0
+    },
+    {
+      "id": "multi-07",
+      "category": "multi",
+      "command": "password hata kar compress karo",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "unlock_pdf",
+          "args": {
+            "file": "input"
+          }
+        },
+        {
+          "tool": "compress_pdf",
+          "args": {
+            "file": "out_1",
+            "level": "recommended"
+          }
+        }
+      ],
+      "reply": "Password hata kar file compress kar di hai. Size 2.4 MB se kam ho kar 900 KB ho gaya hai.",
+      "seconds": 53.0
+    },
+    {
+      "id": "multi-08",
+      "category": "multi",
+      "command": "page 4 nikalo aur uski image bana do",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "split_pdf",
+          "args": {
+            "ranges": [
+              {
+                "to": 4,
+                "from": 4
+              }
+            ],
+            "file": "input"
+          }
+        },
+        {
+          "tool": "pdf_to_images",
+          "args": {
+            "file": "out_1"
+          }
+        }
+      ],
+      "reply": "Report.pdf ke page 4 ko extract karke uski image phone gallery mein save kar di hai.",
+      "seconds": 36.0
+    }
+  ]
+}

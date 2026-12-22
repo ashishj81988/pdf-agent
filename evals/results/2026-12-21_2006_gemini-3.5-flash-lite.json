@@ -1,0 +1,127 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "started": "2026-12-21_2006",
+  "requests": 10,
+  "minutes": 1.8,
+  "summary": {
+    "passed": 4,
+    "total": 4,
+    "percent": 100,
+    "by_category": {
+      "wmpages": [
+        4,
+        4
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "wmpages-01",
+      "category": "wmpages",
+      "command": "keep the whole file, just put CONFIDENTIAL on page 3",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "add_watermark",
+          "args": {
+            "file": "input",
+            "text": "CONFIDENTIAL",
+            "pages": [
+              {
+                "to": 3,
+                "from": 3
+              }
+            ]
+          }
+        }
+      ],
+      "reply": "Page 3 par 'CONFIDENTIAL' watermark laga diya hai, aur file ke baaki sabhi pages waise hi rakhe hain.",
+      "seconds": 19.0
+    },
+    {
+      "id": "wmpages-02",
+      "category": "wmpages",
+      "command": "poori file rakho, bas page 2 se 4 pe DRAFT likh do",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "add_watermark",
+          "args": {
+            "text": "DRAFT",
+            "file": "input",
+            "pages": [
+              {
+                "from": 2,
+                "to": 4
+              }
+            ]
+          }
+        }
+      ],
+      "reply": "Page 2 se 4 par 'DRAFT' watermark laga diya hai, aur poori file waise hi rakhi hai.",
+      "seconds": 18.2
+    },
+    {
+      "id": "wmpages-03",
+      "category": "wmpages",
+      "command": "page 5 pe SAMPLE watermark lagao",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "get_pdf_info",
+          "args": {
+            "file": "input"
+          }
+        },
+        {
+          "tool": "add_watermark",
+          "args": {
+            "text": "SAMPLE",
+            "file": "input",
+            "pages": [
+              {
+                "from": 5,
+                "to": 5
+              }
+            ]
+          }
+        }
+      ],
+      "reply": "Report.pdf ke page 5 par SAMPLE watermark laga diya gaya hai, aur baki sare pages surakshit hain.",
+      "seconds": 36.5
+    },
+    {
+      "id": "wmpages-04",
+      "category": "wmpages",
+      "command": "put a DRAFT watermark on the last page",
+      "passed": true,
+      "reason": "",
+      "calls": [
+        {
+          "tool": "get_pdf_info",
+          "args": {
+            "file": "input"
+          }
+        },
+        {
+          "tool": "add_watermark",
+          "args": {
+            "file": "input",
+            "pages": [
+              {
+                "to": 10,
+                "from": 10
+              }
+            ],
+            "text": "DRAFT"
+          }
+        }
+      ],
+      "reply": "Aakhri page par DRAFT watermark laga diya hai.",
+      "seconds": 35.9
+    }
+  ]
+}

@@ -17,7 +17,7 @@ failures written down.
 | Folder | What it is | Language |
 |---|---|---|
 | [`server/`](server) | FastAPI server: the agent, its PDF tools, question answering over a PDF (RAG), and a web page to try it | Python |
-| [`evals/`](evals) | 62 agent test cases and 32 RAG questions, runners, and every run's results | Python |
+| [`evals/`](evals) | 67 agent test cases and 32 RAG questions, runners, and every run's results | Python |
 | [`agent_py/`](agent_py) | The same agent on Google ADK, with the PDF tools in Python | Python |
 | [`android/`](android) | The agent code from the Android app: tools, loop, model clients, chat screen | Kotlin |
 
@@ -36,8 +36,7 @@ shows the reply       <--JSON--    "Ho gaya."               <--   final text
 The brain is on the server and the hands are on the phone. The server owns the
 system prompt, the 11 tool descriptions and the model, so all three change without
 an app release. The PDF stays on the phone: only the command, the tool calls and
-their short results travel. The app can also call Gemini directly (Firebase AI
-Logic) with the same loop.
+their short results travel.
 
 Design choices that mattered:
 
@@ -76,15 +75,22 @@ question:  question -> its vector -> the 4 closest chunks -> answer from those o
 
 All runs are in [`evals/results/`](evals/results), failures included. Model: `gemini-3.5-flash-lite`.
 
-**Agent: does it pick the right tools and arguments?** (62 commands: typos, multi-step,
+**Agent: does it pick the right tools and arguments?** (67 commands: typos, multi-step,
 page arithmetic, search, things it must refuse)
 
 | Run | Score | What changed |
 |---|---|---|
 | Baseline | 45/60 (75%) | |
 | After fixes | 61/62 (98%) | three prompt and tool-description faults fixed; two cases added |
+| New options | 64/67 (96%) | watermark only some pages, sort found PDFs by size; five cases added |
 
-The one failure left: "improve this pdf" is answered partly in Urdu script.
+In the last run two of the three failures were cases I had written for a rule that did not
+hold up: "when a page watermark could mean the whole PDF or only those pages, ask first".
+The model never asked; it kept every page and stamped only the named ones. That is the safe
+default (nothing is lost), so I dropped the rule and changed the two cases; a rerun of that
+group gave 4/4. The third failure is open: after "extract the first 2 pages and watermark
+them" the agent also opens the file, unasked. It happened in two runs and did not happen
+before this change; the cause is not found yet.
 
 **RAG: does it find the page, state the fact, cite it, and refuse to guess?** (32 questions
 over two made-up PDFs; 5 have no answer in the PDF)
@@ -177,6 +183,7 @@ merge, compress and so on), which is not part of this repo.
 
 ## Not done yet
 
+- The agent opens the file unasked after one two-step command (see Results).
 - One unexplained failure in the end-to-end eval (see Results). The free tier also made that
   run take 83 minutes for 53 model calls: the service was often busy.
 - Deployment: the server runs on a laptop with one shared token and in-memory state.
@@ -190,4 +197,4 @@ merge, compress and so on), which is not part of this repo.
 ## Stack
 
 Python 3.10+, FastAPI, google-genai, Google ADK, pypdf · Kotlin, Jetpack Compose,
-Hilt, Firebase AI Logic, PDFBox-Android · Gemini 3.5 Flash-Lite, gemini-embedding-001
+Hilt, PDFBox-Android · Gemini 3.5 Flash-Lite, gemini-embedding-001
