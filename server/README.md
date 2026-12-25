@@ -33,8 +33,10 @@ tool calls and their short results travel.
 | `POST /v1/chats/{id}/messages` | `{text, password?}` | `{reply, steps, files, opened}` |
 | `GET /v1/chats/{id}/files/{file_id}` | | the PDF |
 | `DELETE /v1/chats/{id}` | | `{deleted}` |
+| `GET /v1/usage?days=7` | | `{daily_limit, model, rows}` |
 
-All but `/health` need `Authorization: Bearer <AGENT_SERVER_TOKEN>`.
+All but `/health` need `Authorization: Bearer <AGENT_SERVER_TOKEN>`. `X-User-Id` says whose
+daily limit the request counts against.
 Interactive docs: http://localhost:8000/docs while the server runs.
 
 ## Run on your computer
@@ -44,7 +46,7 @@ cd server
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env          # set GOOGLE_API_KEY and AGENT_SERVER_TOKEN
-python3 -m unittest discover -s tests -v      # 67 tests, no key needed
+python3 -m unittest discover -s tests -v      # 78 tests, no key needed
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
@@ -114,10 +116,28 @@ What guards the answer:
 
 Measure it: `python ../evals/run_rag_eval.py` (30 questions; see `evals/README.md`).
 
+## Usage, limit and cost per user
+
+Every model call is added to its user's row for the day in `usage.db` (SQLite, git-ignored).
+Open http://localhost:8000/usage to see calls, tokens and cost per user per day.
+
+- A user may spend `USER_DAILY_TOKENS` a day (500,000 by default, roughly 180 calls). After that
+  a new command gets a 429 until midnight, server time.
+- The limit is checked when a command starts, never between two tool calls, so nobody is left
+  with half a job. A user can overshoot by one command.
+- 104 traced development calls sent 292,431 tokens and received 2,291: over 99% was input,
+  because the prompt and the tool list travel with every call. So the way to a lower bill is
+  prompt caching and fewer, shorter tool descriptions, not shorter answers. The `Cached` column
+  shows how much of the input the provider billed at its lower cached price.
+- The ids are fixed (`android-demo`, `ios-demo`, `web-demo`). There is no sign-in, so a header
+  can be faked; with real accounts the id would come from a verified login token.
+- Not counted: embedding calls, and calls that failed.
+
 ## What to look at
 
 - `app/main.py`: the phone flow's three endpoints and the RAG endpoints
 - `app/llm.py`: the only file that knows about Gemini
+- `app/usage.py`: usage per user, the daily limit and the cost
 - `app/sessions.py`: conversations in memory
 - `app/rag.py`: chunking, embeddings, search and the grounded answer
 - `app/search.py`: keyword search (BM25) and rank fusion; `RAG_SEARCH=hybrid` turns hybrid search on
@@ -133,7 +153,7 @@ Measure it: `python ../evals/run_rag_eval.py` (30 questions; see `evals/README.m
   Auth tokens, because a secret inside an APK can be extracted.
 - Sessions live in memory: a restart forgets them and one process is the limit.
 - Plain http. Anything beyond your own network needs https.
-- No rate limiting per user.
+- The daily limit trusts the `X-User-Id` header, and anyone with the shared token can read `/v1/usage`.
 - RAG: vectors live in memory and every chunk is compared on each question. Beyond
   a few PDFs that needs a vector database (pgvector, Qdrant). Scanned PDFs need OCR
   first. Search is by meaning by default; keyword and hybrid search exist

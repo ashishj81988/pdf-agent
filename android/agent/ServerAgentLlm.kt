@@ -85,6 +85,7 @@ private class ServerSession(
             connection.doOutput = true
             connection.setRequestProperty("Content-Type", "application/json")
             connection.setRequestProperty("Authorization", "Bearer $token")
+            connection.setRequestProperty("X-User-Id", AgentSettings.USER_ID)
             connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
 
             val status = connection.responseCode
@@ -106,6 +107,9 @@ private class ServerSession(
         }
     }
 }
+
+/** This user's tokens for today are spent (server/app/usage.py). Unlike [isRateLimited], a minute's wait does not help. */
+internal fun Exception.isDailyLimit(): Boolean = "Daily limit reached" in message.orEmpty()
 
 /** A request the server or the model behind it refused because too many were sent. */
 internal fun Exception.isRateLimited(): Boolean {

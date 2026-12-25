@@ -3,3 +3,4 @@ __pycache__/
 .env
 traces/
 chat_files/
+usage.db*

@@ -18,6 +18,7 @@ from app import config, main, rag  # noqa: E402
 
 config.SERVER_TOKEN = "test-token"
 config.TRACE_DIR = Path(os.environ.get("TMPDIR", "/tmp")) / "pdf_agent_test_traces"
+config.USAGE_DB = config.TRACE_DIR.with_name("pdf_agent_test_usage.db")
 AUTH = {"Authorization": "Bearer test-token"}
 SAMPLES = Path(__file__).resolve().parents[1] / "samples"
 HANDBOOK = (SAMPLES / "Employee_handbook_specimen.pdf").read_bytes()

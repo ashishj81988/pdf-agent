@@ -33,6 +33,15 @@ SYSTEM_PROMPT_FILE = REPO / "evals" / "system_prompt.txt"
 TOOLS_FILE = REPO / "evals" / "tools.json"
 TRACE_DIR = ROOT / "traces"
 
+# Usage per user (usage.py). A limit of 500,000 tokens is roughly 180 model calls.
+USAGE_DB = ROOT / "usage.db"
+USER_DAILY_TOKENS = int(os.environ.get("USER_DAILY_TOKENS", "500000"))
+# US dollars per million tokens for gemini-3.5-flash-lite, paid tier, December 2026
+# (ai.google.dev/pricing). Change them together with AGENT_MODEL. The free tier costs nothing.
+PRICE_IN = float(os.environ.get("PRICE_IN", "0.30"))
+PRICE_CACHED = float(os.environ.get("PRICE_CACHED", "0.03"))
+PRICE_OUT = float(os.environ.get("PRICE_OUT", "2.50"))
+
 # Question answering over a PDF (RAG): see rag.py
 EMBED_MODEL = os.environ.get("AGENT_EMBED_MODEL", "gemini-embedding-001")
 EMBED_DIMENSIONS = int(os.environ.get("AGENT_EMBED_DIMENSIONS", "768"))

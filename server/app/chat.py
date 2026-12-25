@@ -20,7 +20,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from . import config, pdf_tools, rag
+from . import config, pdf_tools, rag, usage
 from .deps import get_answerer, get_embedder, get_llm, require_token, write_trace
 from .llm import Conversation, Llm
 from .spec import load_spec
@@ -33,6 +33,7 @@ class Chat:
     id: str
     conversation: Conversation
     workspace: pdf_tools.Workspace
+    user_id: str = ""
     last_used: float = field(default_factory=time.time)
 
 
@@ -42,12 +43,12 @@ class ChatStore:
     def __init__(self):
         self._chats: dict[str, Chat] = {}
 
-    def create(self, conversation: Conversation) -> Chat:
+    def create(self, conversation: Conversation, user_id: str = "") -> Chat:
         self._drop_expired()
         if len(self._chats) >= config.CHAT_MAX_CHATS:
             self.remove(min(self._chats.values(), key=lambda c: c.last_used).id)
         chat_id = secrets.token_urlsafe(16)
-        chat = Chat(chat_id, conversation, pdf_tools.Workspace(config.CHAT_DIR / chat_id))
+        chat = Chat(chat_id, conversation, pdf_tools.Workspace(config.CHAT_DIR / chat_id), user_id)
         self._chats[chat_id] = chat
         return chat
 
@@ -117,10 +118,10 @@ class ChatReply(BaseModel):
 # -------------------------------------------------------------------------- routes
 
 @router.post("", response_model=ChatStarted)
-def start_chat():
+def start_chat(user_id: str = Depends(usage.current_user)):
     prompt, tools = load_spec()
     offered = [t for t in tools if t["name"] in pdf_tools.PHONE_TOOLS_AVAILABLE] + [pdf_tools.ASK_PDF]
-    chat = chats.create(Conversation(system_prompt=prompt + pdf_tools.PROMPT_ADDENDUM, tools=offered))
+    chat = chats.create(Conversation(system_prompt=prompt + pdf_tools.PROMPT_ADDENDUM, tools=offered), user_id)
     return ChatStarted(chat_id=chat.id, model=config.MODEL, tools=[t["name"] for t in offered])
 
 
@@ -160,6 +161,8 @@ async def post_message(chat_id: str, body: ChatMessage, llm: Llm = Depends(get_l
                        embedder: rag.Embedder = Depends(get_embedder),
                        answerer: rag.Answerer = Depends(get_answerer)):
     chat = chats.get(chat_id)
+    usage.check_budget(chat.user_id)
+    answerer = usage.MeteredAnswerer(answerer, chat.user_id)
     workspace, conversation = chat.workspace, chat.conversation
     history_before = len(conversation.history)
     workspace.password, workspace.opened = body.password or None, []
@@ -180,7 +183,8 @@ async def post_message(chat_id: str, body: ChatMessage, llm: Llm = Depends(get_l
                 _trace(chat, started, error=str(e)[:300])
                 del conversation.history[history_before:]  # forget the failed turn so the user can send it again
                 raise HTTPException(502, f"The model call failed: {str(e)[:300]}")
-            _trace(chat, started, tokens_in=reply.tokens_in, tokens_out=reply.tokens_out,
+            usage.record(chat.user_id, reply.tokens_in, reply.tokens_out, reply.tokens_cached)
+            _trace(chat, started, tokens_in=reply.tokens_in, tokens_cached=reply.tokens_cached, tokens_out=reply.tokens_out,
                    tool_calls=[c.name for c in reply.tool_calls])
             conversation.history.append(reply.content)
             if not reply.tool_calls:
@@ -217,5 +221,5 @@ def _summary(payload: dict) -> str:
 
 def _trace(chat: Chat, started: float, **extra):
     """Tool names, counts and timings only: no command, answer, file name or password."""
-    write_trace({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "chat": chat.id,
+    write_trace({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "chat": chat.id, "user": chat.user_id,
                  "model": config.MODEL, "ms": round((time.time() - started) * 1000), **extra})

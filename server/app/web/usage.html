@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Agent usage</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --soft: #8882; --accent: #2563eb; --bad: #c2410c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .muted { opacity: .7; font-size: 13px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  input, select, button { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+  button { background: var(--accent); border-color: var(--accent); color: #fff; cursor: pointer; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th { font-size: 13px; font-weight: 600; }
+  th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; }
+  tfoot td { font-weight: 600; border-bottom: 0; }
+  .over { color: var(--bad); font-weight: 600; }
+  #error { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Usage per user</h1>
+  <div class="muted" id="about">Tokens and model calls per user per day.</div>
+  <div class="bar">
+    <input id="token" type="password" placeholder="Server token (AGENT_SERVER_TOKEN)" size="34" autocomplete="off">
+    <select id="days"><option value="1">Today</option><option value="7" selected>7 days</option><option value="30">30 days</option></select>
+    <button id="load">Show</button>
+  </div>
+  <div id="error"></div>
+  <div class="scroll"><table id="table" hidden>
+    <thead><tr><th>Day</th><th>User</th><th>Calls</th><th>Input</th><th>Cached</th><th>Output</th><th>Of daily limit</th><th>Cost (USD)</th></tr></thead>
+    <tbody></tbody><tfoot></tfoot>
+  </table></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const n = x => x.toLocaleString("en-IN");
+function row(cells, over = -1) {
+  const tr = document.createElement("tr");
+  cells.forEach((c, i) => { const td = document.createElement("td"); td.textContent = c; if (i === over) td.className = "over"; tr.append(td); });
+  return tr;
+}
+async function load() {
+  $("error").textContent = "";
+  try {
+    const r = await fetch("/v1/usage?days=" + $("days").value, { headers: { Authorization: "Bearer " + $("token").value.trim() } });
+    const data = await r.json();
+    if (!r.ok) throw new Error(r.status + ": " + data.detail);
+    $("about").textContent = `${data.model} · daily limit ${n(data.daily_limit)} tokens per user · cost at paid-tier prices`;
+    const sum = key => data.rows.reduce((total, x) => total + x[key], 0);
+    $("table").tBodies[0].replaceChildren(...data.rows.map(x => {
+      const part = (x.tokens_in + x.tokens_out) / data.daily_limit;
+      return row([x.day, x.user_id, n(x.calls), n(x.tokens_in), n(x.tokens_cached), n(x.tokens_out),
+                  Math.round(part * 100) + "%", "$" + x.cost_usd.toFixed(4)], part >= 1 ? 6 : -1);
+    }));
+    $("table").tFoot.replaceChildren(row(["Total", "", n(sum("calls")), n(sum("tokens_in")), n(sum("tokens_cached")),
+                                          n(sum("tokens_out")), "", "$" + sum("cost_usd").toFixed(4)]));
+    $("table").hidden = !data.rows.length;
+    if (!data.rows.length) $("error").textContent = "No usage in this period yet.";
+  } catch (e) { $("error").textContent = e.message; }
+}
+$("load").onclick = load;
+$("token").onkeydown = e => { if (e.key === "Enter") load(); };
+</script>
+</body>
+</html>

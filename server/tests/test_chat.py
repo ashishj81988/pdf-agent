@@ -22,6 +22,7 @@ from app.llm import Reply, ToolCall  # noqa: E402
 
 config.SERVER_TOKEN = "test-token"
 config.TRACE_DIR = Path(tempfile.gettempdir()) / "pdf_agent_test_traces"
+config.USAGE_DB = config.TRACE_DIR.with_name("pdf_agent_test_usage.db")
 config.CHAT_DIR = Path(tempfile.mkdtemp(prefix="pdf_agent_chat_"))
 AUTH = {"Authorization": "Bearer test-token"}
 SAMPLES = Path(__file__).resolve().parents[1] / "samples"

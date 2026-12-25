@@ -19,6 +19,7 @@ class Reply:
     content: object  # the model's turn, kept as the provider returned it so it can go back into the history
     tokens_in: int = 0
     tokens_out: int = 0
+    tokens_cached: int = 0  # the part of tokens_in the provider had cached, billed at a lower price
 
 
 @dataclass
@@ -72,4 +73,5 @@ class GeminiLlm:
             content=content or types.Content(role="model", parts=[types.Part(text=text or "")]),
             tokens_in=(usage.prompt_token_count or 0) if usage else 0,
             tokens_out=(usage.candidates_token_count or 0) if usage else 0,
+            tokens_cached=(usage.cached_content_token_count or 0) if usage else 0,
         )

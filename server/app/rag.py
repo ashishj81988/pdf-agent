@@ -253,6 +253,7 @@ class Answer:
     pages: list[int]
     tokens_in: int = 0
     tokens_out: int = 0
+    tokens_cached: int = 0
     raw: str = ""  # the model's reply before any page was dropped; the eval keeps it to explain a failure
 
 
@@ -307,6 +308,7 @@ class GeminiAnswerer:
         answer = parse_answer(response.text or "", hits)
         answer.tokens_in = (usage.prompt_token_count or 0) if usage else 0
         answer.tokens_out = (usage.candidates_token_count or 0) if usage else 0
+        answer.tokens_cached = (usage.cached_content_token_count or 0) if usage else 0
         return answer
 
 

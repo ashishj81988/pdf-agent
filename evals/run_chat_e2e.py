@@ -185,7 +185,7 @@ def main_cli():
 
     config.SERVER_TOKEN = config.SERVER_TOKEN or "e2e-local"   # in-process only: nothing listens on a port
     config.CHAT_DIR = Path(tempfile.mkdtemp(prefix="pdf_agent_e2e_"))
-    auth = {"Authorization": f"Bearer {config.SERVER_TOKEN}"}
+    auth = {"Authorization": f"Bearer {config.SERVER_TOKEN}", "X-User-Id": "eval"}
     pace = {"gap": 60.0 / args.rpm if args.rpm > 0 else 0, "last": 0.0, "calls": 0}
     llm, answerer = Slowed(deps.get_llm(), "next_reply", pace), Slowed(deps.get_answerer(), "answer", pace)
     main.app.dependency_overrides[deps.get_llm] = lambda: llm

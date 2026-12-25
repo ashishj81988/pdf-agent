@@ -161,7 +161,7 @@ the model's decisions with fake tools, not whether a PDF was split correctly.
 cd server
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python3 -m unittest discover -s tests -v        # 67 tests, no API key needed
+python3 -m unittest discover -s tests -v        # 78 tests, no API key needed
 python ../evals/run_rag_eval.py --selfcheck     # checks the eval's judge, no API key needed
 ```
 
@@ -190,7 +190,8 @@ merge, compress and so on), which is not part of this repo.
   A public deployment needs https, per-user auth (Firebase App Check), a database
   for sessions and a vector database for documents.
 - CI runs the tests on every push, but no eval against the real model yet (that needs an API key in CI and a budget).
-- Tracing beyond the JSONL file (tokens, latency and tool calls per request are recorded).
+- Tracing beyond the JSONL file (tokens, latency and tool calls per request are recorded) and
+  the usage page (tokens and cost per user per day, with a daily limit). Users have fixed ids: no sign-in.
 - Scanned PDFs (OCR), reranking, a vector database (vectors are compared one by one in memory).
 - An on-device model for small tasks, with the server as fallback.
 

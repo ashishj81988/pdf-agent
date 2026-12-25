@@ -15,6 +15,8 @@ Question answering over a PDF (RAG, see rag.py). Here the PDF does travel to the
     POST   /v1/documents/{id}/questions   a question -> answer with page numbers
     DELETE /v1/documents/{id}             forget the document
 
+Usage per user and the daily limit (usage.py): GET /v1/usage, and its page at /usage.
+
 Standalone chat, where the server runs the tools itself (chat.py), and its web page at /.
 
 Run it from the server/ folder:
@@ -24,11 +26,11 @@ Run it from the server/ folder:
 import time
 from datetime import datetime, timezone
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from . import config, rag
+from . import config, rag, usage
 from .deps import get_answerer, get_embedder, get_llm, require_token, write_trace
 from .llm import Conversation, Llm, Reply
 from .sessions import Session, SessionStore
@@ -115,11 +117,11 @@ def trace(session: Session, step: str, started: float, reply: Reply | None = Non
     """One JSON line per model call: what a tracing tool such as Langfuse would record."""
     record = {
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "session": session.id, "step": step, "model": config.MODEL,
+        "session": session.id, "user": session.user_id, "step": step, "model": config.MODEL,
         "ms": round((time.time() - started) * 1000), **extra,
     }
     if reply is not None:
-        record.update(tokens_in=reply.tokens_in, tokens_out=reply.tokens_out,
+        record.update(tokens_in=reply.tokens_in, tokens_cached=reply.tokens_cached, tokens_out=reply.tokens_out,
                       tool_calls=[{"name": c.name, "args": c.args} for c in reply.tool_calls],
                       reply=reply.text)
     write_trace(record)
@@ -137,6 +139,7 @@ async def advance(session: Session, llm: Llm, step: str) -> TurnResponse:
         session.conversation.history.pop()
         raise HTTPException(502, f"The model call failed: {str(e)[:300]}")
 
+    usage.record(session.user_id, reply.tokens_in, reply.tokens_out, reply.tokens_cached)
     session.tool_calls_this_message += len(reply.tool_calls)
     if session.tool_calls_this_message > config.MAX_TOOL_CALLS:
         # A confused model must not loop (and bill) forever. Same limit as the app's own loop.
@@ -162,13 +165,13 @@ def health():
 
 
 @app.post("/v1/sessions", response_model=StartResponse, dependencies=[Depends(require_token)])
-def start_session(body: StartRequest):
+def start_session(body: StartRequest, user_id: str = Depends(usage.current_user)):
     prompt, tools = load_spec()
     # Only offer tools this app version can run. An old app that lacks a new tool keeps working.
     offered = [t for t in tools if t["name"] in set(body.client_tools)]
     if not offered:
         raise HTTPException(400, "None of the client's tools are known to the server.")
-    session = store.create(Conversation(system_prompt=prompt, tools=offered))
+    session = store.create(Conversation(system_prompt=prompt, tools=offered), user_id)
     return StartResponse(session_id=session.id, model=config.MODEL, tools=[t["name"] for t in offered])
 
 
@@ -177,6 +180,7 @@ async def post_message(session_id: str, body: MessageRequest, llm: Llm = Depends
     session = session_or_404(session_id)
     if session.pending:
         raise HTTPException(409, "Tool results are still expected for the previous turn.")
+    usage.check_budget(session.user_id)
     session.tool_calls_this_message = 0
     session.conversation.history.append(llm.user_text(body.text))
     return await advance(session, llm, "message")
@@ -212,9 +216,11 @@ def trace_rag(step: str, started: float, document_id: str = "", **extra):
 
 @app.post("/v1/documents", response_model=DocumentResponse, dependencies=[Depends(require_token)])
 async def upload_document(request: Request, name: str = "document.pdf",
-                          embedder: rag.Embedder = Depends(get_embedder)):
+                          embedder: rag.Embedder = Depends(get_embedder),
+                          user_id: str = Depends(usage.current_user)):
     """The body is the PDF itself (Content-Type: application/pdf); the file name goes in ?name=."""
     started = time.time()
+    usage.check_budget(user_id)
     declared = int(request.headers.get("content-length") or 0)
     if declared > config.RAG_MAX_BYTES:
         raise HTTPException(413, f"The PDF is larger than {config.RAG_MAX_BYTES // (1024 * 1024)} MB.")
@@ -237,13 +243,15 @@ async def upload_document(request: Request, name: str = "document.pdf",
 @app.post("/v1/documents/{document_id}/questions", response_model=AnswerResponse, dependencies=[Depends(require_token)])
 async def ask_document(document_id: str, body: QuestionRequest,
                        embedder: rag.Embedder = Depends(get_embedder),
-                       answerer: rag.Answerer = Depends(get_answerer)):
+                       answerer: rag.Answerer = Depends(get_answerer),
+                       user_id: str = Depends(usage.current_user)):
+    usage.check_budget(user_id)
     document = documents.get(document_id)
     if document is None:
         raise HTTPException(404, "Unknown or expired document. Upload it again.")
     started = time.time()
     try:
-        answer, hits = await rag.ask(document, embedder, answerer, body.question, body.top_k or config.RAG_TOP_K)
+        answer, hits = await rag.ask(document, embedder, usage.MeteredAnswerer(answerer, user_id), body.question, body.top_k or config.RAG_TOP_K)
     except HTTPException:
         raise
     except Exception as e:
@@ -264,6 +272,19 @@ def delete_document(document_id: str):
     if not documents.remove(document_id):
         raise HTTPException(404, "Unknown or expired document.")
     return {"deleted": True}
+
+
+# --------------------------------------------------------------------------- usage
+
+@app.get("/v1/usage", dependencies=[Depends(require_token)])
+def usage_report(days: int = Query(default=7, ge=1, le=90)):
+    """Who used how much. Anyone with the shared token can read it; a real server needs an admin role here."""
+    return {"daily_limit": config.USER_DAILY_TOKENS, "model": config.MODEL, "rows": usage.report(days)}
+
+
+@app.get("/usage", include_in_schema=False)
+def usage_page():
+    return FileResponse(config.ROOT / "app" / "web" / "usage.html", media_type="text/html")
 
 
 # ------------------------------------------------- standalone chat and its web page

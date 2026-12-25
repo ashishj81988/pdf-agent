@@ -18,6 +18,7 @@ from app.llm import Reply, ToolCall  # noqa: E402
 
 config.SERVER_TOKEN = "test-token"
 config.TRACE_DIR = Path(os.environ.get("TMPDIR", "/tmp")) / "pdf_agent_test_traces"
+config.USAGE_DB = config.TRACE_DIR.with_name("pdf_agent_test_usage.db")
 AUTH = {"Authorization": "Bearer test-token"}
 ALL_TOOLS = ["get_pdf_info", "split_pdf", "compress_pdf", "open_pdf"]
 

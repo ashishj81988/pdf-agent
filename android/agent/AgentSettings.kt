@@ -29,5 +29,8 @@ class AgentSettings @Inject constructor(@ApplicationContext context: Context) {
 
     companion object {
         const val DEFAULT_URL = "http://127.0.0.1:8000"
+
+        /** Whose daily limit a request counts against. Fixed, because this demo has no sign-in. */
+        const val USER_ID = "android-demo"
     }
 }
